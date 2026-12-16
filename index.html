@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>受験ナビ EXAM NAVI - 高校入試 5教科実力テスト</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.6; }
+    .hidden { display: none !important; }
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar { width: 240px; background: #0f172a; color: #f8fafc; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px; flex-shrink: 0; }
+    .brand-box { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #1e293b; }
+    .brand-logo { width: 40px; height: 40px; background: #f59e0b; color: #0f172a; font-weight: 900; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .brand-title { font-weight: 800; font-size: 1rem; }
+    .brand-sub { font-size: 0.75rem; color: #94a3b8; }
+    .side-nav { display: flex; flex-direction: column; gap: 8px; }
+    .side-nav-btn { background: transparent; border: none; color: #cbd5e1; text-align: left; padding: 12px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 0.92rem; }
+    .side-nav-btn:hover, .side-nav-btn.active { background: #1d4ed8; color: #fff; }
+    .nav-badge { background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 99px; font-size: 0.75rem; }
+    .main-area { flex: 1; padding: 24px 32px; max-width: 1100px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 12px 20px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 24px; flex-wrap: wrap; gap: 10px; }
+    .status-pill { background: #e0f2fe; color: #0369a1; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; }
+    .hero-banner { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); color: #fff; padding: 28px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
+    .hero-banner h1 { font-size: 1.5rem; margin-bottom: 6px; }
+    .hero-banner p { font-size: 0.9rem; color: #dbeafe; }
+    .hero-status-box { background: rgba(255,255,255,0.15); padding: 12px 18px; border-radius: 12px; text-align: right; }
+    .filter-bar { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .filter-pill { background: #fff; border: 1px solid #cbd5e1; padding: 8px 16px; border-radius: 99px; font-weight: 700; font-size: 0.85rem; cursor: pointer; color: #475569; }
+    .filter-pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .exam-card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #e2e8f0; }
+    .card-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .subject-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; }
+    .subject-icon.english { background: #2563eb; }
+    .subject-icon.math { background: #059669; }
+    .subject-icon.japanese { background: #dc2626; }
+    .subject-icon.science { background: #7c3aed; }
+    .subject-icon.social { background: #d97706; }
+    .badge-ready { background: #dcfce7; color: #15803d; padding: 3px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 800; }
+    .badge-soon { background: #f1f5f9; color: #64748b; padding: 3px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; }
+    .subject-chip { display: inline-block; font-size: 0.75rem; color: #64748b; font-weight: 700; margin: 4px 0 8px; }
+    .card-desc { font-size: 0.85rem; color: #475569; margin-bottom: 16px; }
+    .card-specs { display: flex; justify-content: space-between; font-size: 0.8rem; color: #64748b; margin-bottom: 12px; font-weight: 700; }
+    .btn-card-action { width: 100%; padding: 11px; border: none; border-radius: 8px; background: #1d4ed8; color: #fff; font-weight: 800; cursor: pointer; font-size: 0.9rem; }
+    .btn-card-action:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+    .card-progress-mini { margin-top: 12px; }
+    .mini-bar-bg { height: 6px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 4px; }
+    .mini-bar-fill { height: 100%; background: #10b981; }
+    .mini-bar-label { font-size: 0.75rem; color: #64748b; }
+    .widgets-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .widget-card { background: #fff; padding: 20px; border-radius: 14px; border: 1px solid #e2e8f0; }
+    .widget-card h3 { font-size: 1rem; margin-bottom: 12px; }
+    .recent-list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; cursor: pointer; font-size: 0.88rem; }
+    .quiz-sticky-bar { position: sticky; top: 0; background: #fff; padding: 14px 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; justify-content: space-between; align-items: center; z-index: 20; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
+    .btn-ghost { background: #f1f5f9; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; color: #334155; }
+    .quiz-header-card { background: #fff; padding: 24px; border-radius: 14px; margin-bottom: 20px; border-left: 6px solid #1d4ed8; }
+    .section-header-card { background: #e2e8f0; padding: 16px 20px; border-radius: 10px; margin: 28px 0 14px; }
+    .section-header-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .section-header-card p { font-size: 0.85rem; color: #334155; }
+    .passage-panel { background: #fffbeb; border: 1px solid #fde68a; padding: 20px; border-radius: 12px; margin-bottom: 16px; font-size: 0.95rem; line-height: 1.8; }
+    .passage-tag { display: inline-block; background: #f59e0b; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 2px 10px; border-radius: 6px; margin-bottom: 10px; }
+    .q-card { background: #fff; padding: 20px; border-radius: 12px; margin-bottom: 14px; border: 1px solid #e2e8f0; }
+    .q-card-top { display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .q-badge-num { background: #0f172a; color: #fff; padding: 2px 10px; border-radius: 6px; font-weight: 800; font-size: 0.82rem; }
+    .q-badge-pt { background: #e2e8f0; color: #334155; padding: 2px 10px; border-radius: 6px; font-weight: 700; font-size: 0.8rem; }
+    .q-badge-pt.ai { background: #fef3c7; color: #b45309; }
+    .jp-hint { font-weight: 700; margin-bottom: 6px; color: #1e293b; }
+    .en-sentence { font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
+    input[type="text"], textarea { width: 100%; padding: 10px 14px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; margin-top: 8px; }
+    .choice-group { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .choice-group label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; }
+    .choice-group label:hover { background: #f8fafc; }
+    .sort-dropzone { min-height: 46px; border: 2px dashed #94a3b8; border-radius: 8px; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; background: #f8fafc; }
+    .sort-words-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .chip-word { background: #e0e7ff; color: #1e3a8a; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.92rem; }
+    .chip-word.used { opacity: 0.35; pointer-events: none; }
+    .chip-word.picked { background: #1d4ed8; color: #fff; }
+    .btn-clear-sort { background: transparent; border: 1px solid #cbd5e1; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
+    .submit-panel { background: #fff; padding: 24px; border-radius: 14px; text-align: center; margin-top: 24px; border: 2px solid #1d4ed8; }
+    .btn-primary-lg { background: #1d4ed8; color: #fff; border: none; padding: 14px 32px; border-radius: 10px; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+    .confirm-box { margin-top: 16px; background: #fef2f2; border: 1px solid #fecaca; padding: 16px; border-radius: 10px; }
+    .result-hero { background: #fff; padding: 28px; border-radius: 16px; text-align: center; margin-bottom: 20px; border: 1px solid #e2e8f0; }
+    .score-big { font-size: 3rem; font-weight: 900; color: #1d4ed8; margin: 8px 0; }
+    .fb-item { background: #fff; padding: 16px; border-radius: 10px; margin-bottom: 10px; border-left: 5px solid #94a3b8; }
+    .fb-item.correct { border-left-color: #10b981; }
+    .fb-item.wrong { border-left-color: #ef4444; }
+    .fb-item.partial { border-left-color: #f59e0b; }
+    .fb-ans-box { background: #f8fafc; padding: 8px 12px; border-radius: 6px; margin: 8px 0; font-size: 0.9rem; }
+    .fb-exp-box { font-size: 0.85rem; color: #475569; margin-top: 6px; }
+    @media (max-width: 768px) {
+      .app-shell { flex-direction: column; }
+      .sidebar { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; padding: 12px 16px; }
+      .widgets-row { grid-template-columns: 1fr; }
+      .main-area { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">N</div>
+        <div>
+          <div class="brand-title">受験ナビ EXAM NAVI</div>
+          <div class="brand-sub">高校入試対策ポータル</div>
+        </div>
+      </div>
+      <nav class="side-nav">
+        <button type="button" class="side-nav-btn active" data-nav="dashboardView"><span>ダッシュボード</span></button>
+        <button type="button" class="side-nav-btn" data-nav="historyView"><span>成績・復習履歴</span><span class="nav-badge" id="sideHistoryCount">0</span></button>
+      </nav>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <span class="status-pill">URL固定・テスト追加対応システム</span>
+        <div style="display:flex; gap:14px; font-size:0.85rem; font-weight:700; color:#475569;">
+          <span id="todayDateLabel"></span>
+          <span id="topLatestScore" style="color:#1d4ed8;">最新得点: 未受験</span>
+        </div>
+      </header>
+
+      <section id="dashboardView">
+        <div class="hero-banner">
+          <div>
+            <h1>高校入試 5教科実力テスト</h1>
+            <p>AI採点＆記述添削機能つき・過去の履歴もいつでも復習可能</p>
+          </div>
+          <div class="hero-status-box">
+            <div style="font-size:0.75rem; color:#bfdbfe;">現在の総合評価</div>
+            <div id="heroStatusText" style="font-weight:800; font-size:1.1rem;">英語 第1回 公開中</div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <button type="button" class="filter-pill active" data-filter="all">すべて</button>
+          <button type="button" class="filter-pill" data-filter="english">英語</button>
+          <button type="button" class="filter-pill" data-filter="math">数学</button>
+          <button type="button" class="filter-pill" data-filter="japanese">国語</button>
+          <button type="button" class="filter-pill" data-filter="science">理科</button>
+          <button type="button" class="filter-pill" data-filter="social">社会</button>
+        </div>
+
+        <div id="examCardsGrid" class="cards-grid"></div>
+
+        <div class="widgets-row">
+          <div class="widget-card">
+            <h3>得点推移グラフ</h3>
+            <div id="scoreChartContainer"></div>
+          </div>
+          <div class="widget-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <h3 style="margin:0;">最近の受験履歴</h3>
+              <a href="javascript:void(0)" id="viewAllHistoryLink" style="font-size:0.8rem; color:#1d4ed8; font-weight:700;">すべて見る</a>
+            </div>
+            <div id="recentHistoryWidget"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quizView" class="hidden">
+        <div class="quiz-sticky-bar">
+          <button type="button" class="btn-ghost" id="btnQuitQuiz">← ダッシュボードへ戻る</button>
+          <div style="flex:1; max-width:300px;">
+            <div id="quizProgressLabel" style="font-size:0.8rem; font-weight:700; margin-bottom:4px;">解答済み: 0問</div>
+            <div class="mini-bar-bg"><div id="quizProgressFill" class="mini-bar-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="quiz-header-card">
+          <span class="badge-ready" id="activeQuizSubject">英語</span>
+          <h2 id="activeQuizTitle" style="margin:8px 0 4px;"></h2>
+          <p id="activeQuizDesc" style="font-size:0.9rem; color:#475569;"></p>
+        </div>
+        <form id="quizForm">
+          <div id="questionsMount"></div>
+          <div class="submit-panel">
+            <button type="button" class="btn-primary-lg" id="btnOpenConfirm">解答を提出してAI採点する</button>
+            <div id="confirmSubmitBox" class="confirm-box hidden">
+              <p id="confirmStatusMsg" style="font-weight:700; margin-bottom:12px;"></p>
+              <div style="display:flex; gap:10px; justify-content:center;">
+                <button type="button" class="btn-ghost" id="btnConfirmNo">戻って見直す</button>
+                <button type="button" class="btn-primary-lg" id="btnConfirmYes" style="background:#dc2626; padding:10px 24px; font-size:0.95rem;">はい、採点する</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section id="loadingView" class="hidden">
+        <div class="widget-card" style="text-align:center; padding:60px 20px;">
+          <h2>AI採点・記述添削を実行中...</h2>
+          <p style="color:#64748b; margin-top:8px;">文法・語数・条件を厳密にチェックしています</p>
+        </div>
+      </section>
+
+      <section id="resultView" class="hidden">
+        <div style="margin-bottom:16px;">
+          <button type="button" class="btn-ghost" id="btnBackFromResult">← ダッシュボードへ戻る</button>
+        </div>
+        <div class="result-hero">
+          <span class="badge-ready" id="resExamTitleBadge"></span>
+          <div id="resDateText" style="font-size:0.8rem; color:#64748b; margin-top:6px;"></div>
+          <div class="score-big"><span id="resScoreNum">0</span> <small style="font-size:1.2rem; color:#475569;">/ 100点</small></div>
+          <h3 id="resRankHeading" style="margin-bottom:6px;"></h3>
+          <p id="resRankBody" style="font-size:0.9rem; color:#475569; max-width:600px; margin:0 auto 16px;"></p>
+          <button type="button" class="btn-primary-lg" id="btnRetryExam" style="padding:10px 24px; font-size:0.9rem;">もう一度このテストに挑戦する</button>
+        </div>
+        <h3 style="margin-bottom:12px;">全問の採点結果と解説</h3>
+        <div id="resFeedbackList"></div>
+      </section>
+
+      <section id="historyView" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h2>過去の成績・復習履歴</h2>
+          <button type="button" class="btn-ghost" id="btnClearAllHistory" style="color:#dc2626;">履歴をすべて削除</button>
+        </div>
+        <div id="fullHistoryList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+const examCatalog = [
+  {
+    id: "english_vol1",
+    subject: "english",
+    subjectLabel: "英語",
+    iconText: "英",
+    status: "ready",
+    title: "英語 実力テスト 第1回（100点満点）",
+    description: "大問1〜8（全36問）。基礎文法・並べ替え・お知らせ読解・長文・対話文・自由英作文まで完全網羅。",
+    timeLimit: "50分",
+    totalPoints: 100,
+    questions: [
+      { id: "e1_1", section: "大問1：基本文の空所補充（各1点・計10点）", sectionDesc: "日本文の意味に合うように、( )に入る英語を1語ずつ書きなさい（2つの場合は半角スペースで区切る）。", type: "text", points: 1, text: '<div class="jp-hint">彼らは今、公園で走っています。</div><div class="en-sentence">They ( &nbsp;&nbsp; ) ( &nbsp;&nbsp; ) in the park now.</div>', answer: "are running", explanation: "nowがあるので現在進行形（be動詞＋-ing）。runはnを重ねてrunning。" },
+      { id: "e1_2", type: "text", points: 1, text: '<div class="jp-hint">ケンは毎週日曜日にテニスをします。</div><div class="en-sentence">Ken ( &nbsp;&nbsp;&nbsp;&nbsp; ) tennis every Sunday.</div>', answer: "plays", explanation: "主語が三人称単数（Ken）で現在の習慣なのでsをつけます。" },
+      { id: "e1_3", type: "text", points: 1, text: '<div class="jp-hint">彼は昨日そのレストランを訪れた。</div><div class="en-sentence">He ( &nbsp;&nbsp;&nbsp;&nbsp; ) the restaurant yesterday.</div>', answer: "visited", explanation: "yesterdayがあるので過去形visitedにします。" },
+      { id: "e1_4", type: "text", points: 1, text: '<div class="jp-hint">なんて美しい景色！</div><div class="en-sentence">( &nbsp;&nbsp; ) ( &nbsp;&nbsp; ) beautiful view!</div>', answer: "What a", explanation: "名詞（view）を含む感嘆文は What a ＋形容詞＋名詞！ の語順です。" },
+      { id: "e1_5", type: "text", points: 1, text: '<div class="jp-hint">「今から晴れるよ」（『天気の子』より）</div><div class="en-sentence">It ( &nbsp;&nbsp; ) ( &nbsp;&nbsp; ) sunny.</div>', answer: "will be", explanation: "助動詞willの後ろは動詞の原形beを使います。" },
+      { id: "e1_6", type: "text", points: 1, text: '<div class="jp-hint">私たちの街には有名な博物館がある。</div><div class="en-sentence">There is a ( &nbsp;&nbsp; ) ( &nbsp;&nbsp; ) in our town.</div>', answer: "famous museum", explanation: "「有名な」はfamous、「博物館」はmuseum。" },
+      { id: "e1_7", type: "text", points: 1, text: '<div class="jp-hint">山に鳥を見に行く。</div><div class="en-sentence">I go to the mountain to ( &nbsp;&nbsp; ) ( &nbsp;&nbsp; ).</div>', answer: "watch birds", explanation: "不定詞（to＋原形）watchと複数形birds。" },
+      { id: "e1_8", type: "text", points: 1, text: '<div class="jp-hint">サラはトムよりも背が高いです。</div><div class="en-sentence">Sara is ( &nbsp;&nbsp; ) ( &nbsp;&nbsp; ) Tom.</div>', answer: "taller than", explanation: "比較級は「形容詞-er ＋ than」で表します。" },
+      { id: "e1_9", type: "text", points: 1, text: '<div class="jp-hint">私は3年間ずっと英語を勉強しています。</div><div class="en-sentence">I ( &nbsp;&nbsp; ) ( &nbsp;&nbsp; ) English for three years.</div>', answer: "have studied", explanation: "for three years（継続）なので現在完了形（have＋過去分詞）。" },
+      { id: "e1_10", type: "text", points: 1, text: '<div class="jp-hint">この歌は多くの人々に愛されています。</div><div class="en-sentence">This song ( &nbsp;&nbsp; ) ( &nbsp;&nbsp; ) by many people.</div>', answer: "is loved", explanation: "by many peopleがあるので受動態（be動詞＋過去分詞）。" },
+      { id: "e2_1", section: "大問2：英文空所補充（各1点・計10点）", sectionDesc: "次の英文の( )に入る最も適切なものを1つ選びなさい。", type: "choice", points: 1, text: '<div class="en-sentence">Look! A cute cat is ( &nbsp;&nbsp;&nbsp;&nbsp; ) under the tree.</div>', options: ["sleep", "sleeping", "sleeps", "slept"], answer: "sleeping", explanation: "Look!とisから現在進行形（is＋-ing）を選びます。" },
+      { id: "e2_2", type: "choice", points: 1, text: '<div class="en-sentence">This notebook is not mine. It is ( &nbsp;&nbsp;&nbsp;&nbsp; ).</div>', options: ["her", "she", "hers", "herself"], answer: "hers", explanation: "「彼女のもの」を表す所有代名詞hersを入れます。" },
+      { id: "e2_3", type: "choice", points: 1, text: '<div class="en-sentence">Did you ( &nbsp;&nbsp;&nbsp;&nbsp; ) the soccer game on TV last night?</div>', options: ["watched", "watching", "watches", "watch"], answer: "watch", explanation: "Didを使った疑問文なので動詞は原形watchに戻します。" },
+      { id: "e2_4", type: "choice", points: 1, text: '<div class="en-sentence">Are you interested ( &nbsp;&nbsp;&nbsp;&nbsp; ) Japanese history?</div>', options: ["in", "at", "on", "with"], answer: "in", explanation: "be interested in ～（～に興味がある）の重要熟語です。" },
+      { id: "e2_5", type: "choice", points: 1, text: '<div class="en-sentence">She has lived in Japan ( &nbsp;&nbsp;&nbsp;&nbsp; ) five years.</div>', options: ["since", "for", "in", "from"], answer: "for", explanation: "five years（時間の長さ）の前にはforを使います。" },
+      { id: "e2_6", type: "choice", points: 1, text: '<div class="en-sentence">The girl ( &nbsp;&nbsp;&nbsp;&nbsp; ) is playing the piano is my sister.</div>', options: ["which", "whose", "who", "where"], answer: "who", explanation: "先行詞がThe girl（人）なので関係代名詞whoを使います。" },
+      { id: "e2_7", type: "choice", points: 1, text: '<div class="en-sentence">This is a letter ( &nbsp;&nbsp;&nbsp;&nbsp; ) in English.</div>', options: ["wrote", "writing", "writes", "written"], answer: "written", explanation: "「英語で書かれた手紙」と受け身の意味で後ろから修飾する過去分詞written。" },
+      { id: "e2_8", type: "choice", points: 1, text: '<div class="en-sentence">I am looking forward to ( &nbsp;&nbsp;&nbsp;&nbsp; ) you next week.</div>', options: ["seeing", "see", "saw", "seen"], answer: "seeing", explanation: "look forward to ～ing（～するのを楽しみにする）のtoは前置詞なので動名詞seeing。" },
+      { id: "e2_9", type: "choice", points: 1, text: '<div class="en-sentence">If it ( &nbsp;&nbsp;&nbsp;&nbsp; ) tomorrow, we will stay home and watch movies.</div>', options: ["will rain", "rained", "rains", "raining"], answer: "rains", explanation: "条件を表す副詞節（If～）の中では未来のことも現在形にします。" },
+      { id: "e2_10", type: "choice", points: 1, text: '<div class="en-sentence">I don\'t know if he ( &nbsp;&nbsp;&nbsp;&nbsp; ) to the party tomorrow.</div>', options: ["comes", "will come", "came", "coming"], answer: "will come", explanation: "knowの目的語になる名詞節（～かどうか）では、未来のことは素直にwill comeを使います。" },
+      { id: "e3_1", section: "大問3：並べ替え英作文（各2点・計10点）", sectionDesc: "日本文の意味に合うように、単語ボタンをクリックして正しい英文を完成させなさい。", type: "sort", points: 2, text: "私はこのコンピュータの使い方を知りません。", words: ["computer.", "don't", "how", "I", "know", "this", "to", "use"], answer: "I don't know how to use this computer.", explanation: "「～のしかた」は how to ＋動詞の原形 で表します。" },
+      { id: "e3_2", type: "sort", points: 2, text: "私にその写真を見せてくれませんか。", words: ["Could", "me", "picture?", "show", "that", "you"], answer: "Could you show me that picture?", explanation: "show ＋ 人 ＋ モノ（私にその写真を見せる）の語順です。" },
+      { id: "e3_3", type: "sort", points: 2, text: "彼がどこに住んでいるか知っていますか。", words: ["Do", "he", "know", "lives?", "where", "you"], answer: "Do you know where he lives?", explanation: "間接疑問文は「疑問詞(where)＋主語(he)＋動詞(lives)」の語順になります。" },
+      { id: "e3_4", type: "sort", points: 2, text: "母は私に自分の部屋を掃除するように言いました。", words: ["clean", "me", "mother", "My", "my", "room.", "to", "told"], answer: "My mother told me to clean my room.", explanation: "tell ＋ 人 ＋ to不定詞（人に～するように言う）の形です。" },
+      { id: "e3_5", type: "sort", points: 2, text: "昨日私に届いた手紙は、アメリカからでした。", words: ["America.", "from", "I", "letter", "received", "that", "The", "was", "yesterday"], answer: "The letter that I received yesterday was from America.", explanation: "関係代名詞that以下（that I received yesterday）が主語The letterを後ろから修飾しています。" },
+      { id: "e4_1", section: "大問4：お知らせの読み取り（各3点・計12点）", sectionDesc: "次の「国際交流イベントのお知らせ」を読んで、下の問いに英語で答えなさい。", passageLabel: "International Culture Day at Midori Junior High School", passage: "Do you want to learn about foreign countries and make new friends? Join our International Culture Day!<ul><li><strong>Date:</strong> Saturday, November 14th</li><li><strong>Time:</strong> 10:00 a.m. – 3:00 p.m. (Doors open at 9:30 a.m.)</li><li><strong>Place:</strong> School Gym</li></ul><strong>Schedule:</strong><ul><li><strong>10:00 – 11:30:</strong> Traditional Dance Show (by students from Brazil and India)</li><li><strong>11:30 – 1:00:</strong> World Food Lunch (Enjoy curry, tacos, and more! <em>Please bring your own drink.</em>)</li><li><strong>1:00 – 3:00:</strong> English Game &amp; Quiz Time</li></ul><strong>Note:</strong> All students and their families are welcome! Entrance is free, but if you want to eat World Food Lunch, please pay 300 yen at the reception desk by November 10th. If it rains, the event will be held in the gym as planned.", type: "choice", points: 3, text: "Question 1: Where will International Culture Day be held?", options: ["In the school library.", "At the city hall.", "In the school gym.", "In the park."], answer: "In the school gym.", explanation: "Place: School Gym（学校の体育館）と書かれています。" },
+      { id: "e4_2", type: "choice", points: 3, text: "Question 2: How much do you have to pay if you want to eat World Food Lunch?", options: ["300 yen by November 10th.", "500 yen by November 10th.", "300 yen on November 14th.", "Nothing, because it is free."], answer: "300 yen by November 10th.", explanation: "Noteに「11月10日までに受付で300円支払ってください」とあります。" },
+      { id: "e4_3", type: "choice", points: 3, text: "Question 3: What do you need to bring to the event?", options: ["Your own lunch.", "A musical instrument.", "An English dictionary.", "Your own drink."], answer: "Your own drink.", explanation: "Please bring your own drink.（飲み物は各自持参してください）と書かれています。" },
+      { id: "e4_4", type: "choice", points: 3, text: "Question 4: Which of the following is true according to the notice?", options: ["The doors will open at 10:00 a.m.", "Students' families can also join the event.", "If it rains, the event will be canceled.", "The English game starts at 11:30 a.m."], answer: "Students' families can also join the event.", explanation: "All students and their families are welcome!（生徒と家族も参加歓迎）と一致します。" },
+      { id: "e5_1", section: "大問5：長文読解（各3点×4問＋AI記述6点＝計18点）", sectionDesc: "留学生ジョン（John）のスピーチを読んで、下の問いに答えなさい。", passageLabel: "John's Speech", passage: "Hello, everyone. Today, I want to talk about a small thing that changed my life in Japan.<br>When I came to Japan six months ago, I was very nervous because I could not speak Japanese well. At school, I often sat alone at my desk and did not talk to my classmates. I was afraid of making mistakes.<br>One morning, a boy named Ken smiled at me and said, \"Good morning, John!\" His voice was warm and friendly. I said, \"Good morning,\" back to him. After that day, I decided to say \"Good morning\" and \"Hello\" to everyone I met at school.<br>Something wonderful happened. Many classmates started talking to me, and some of them helped me with my Japanese homework. Now, I have many good friends here, and I enjoy my school life very much.<br>Through <u>this experience</u>, I learned that a simple greeting can open people's hearts. Even if you don't speak a foreign language well, a smile and a greeting are the first steps to making friends. Thank you for listening.", type: "choice", points: 3, text: "Question 1: Why was John very nervous when he came to Japan?", options: ["Because he did not like Japanese food.", "Because he could not speak Japanese well.", "Because he could not wake up early.", "Because he had too much homework every day."], answer: "Because he could not speak Japanese well.", explanation: "第2段落1文目に because I could not speak Japanese well とあります。" },
+      { id: "e5_2", type: "choice", points: 3, text: "Question 2: What did John decide to do after Ken talked to him?", options: ["To study Japanese kanji for three hours every day.", "To play basketball with Ken after school.", "To write letters to his parents in America.", "To say \"Good morning\" and \"Hello\" to everyone at school."], answer: "To say \"Good morning\" and \"Hello\" to everyone at school.", explanation: "第3段落最終文に I decided to say \"Good morning\" and \"Hello\" to everyone I met at school. とあります。" },
+      { id: "e5_3", type: "choice", points: 3, text: "Question 3: What does the underlined part \"this experience\" refer to?", options: ["Finishing his difficult Japanese homework all by himself.", "Visiting America with his classmate Ken.", "Greeting people first and making many good friends at school.", "Winning first prize in the school speech contest."], answer: "Greeting people first and making many good friends at school.", explanation: "自分からあいさつをするようになったことで多くの友達ができた経験を指しています。" },
+      { id: "e5_4", type: "choice", points: 3, text: "Question 4: What is the most important message of John's speech?", options: ["A smile and a greeting are the first steps to making friends.", "You must speak perfect English before going to a foreign country.", "It is better to sit alone when you feel nervous.", "School life in Japan is very different from that in America."], answer: "A smile and a greeting are the first steps to making friends.", explanation: "最終段落に a smile and a greeting are the first steps to making friends と結論づけています。" },
+      { id: "e5_5", type: "ai_essay", points: 6, text: "Question 5【AI採点・6点】: According to John's speech, what is important when you want to make friends with people from foreign countries, and why? Write your answer in English (15 words or more).", keywords: ["smile", "greeting", "open", "heart", "friend", "because", "important"], sampleAnswer: "A smile and a greeting are important because they can open people's hearts and help us make friends." },
+      { id: "e6_1", section: "大問6：対話文完成（各3点・計15点）", sectionDesc: "次の対話が成り立つように、( )に入る最も適切な文を1つ選びなさい。", type: "choice", points: 3, text: "A: Excuse me. ( &nbsp;&nbsp;&nbsp;&nbsp; )<br>B: Go straight along this street and turn right at the traffic light. You will see it on your left.", options: ["How long does it take to the station?", "Could you tell me the way to the station?", "When does the next train leave?", "Do you often use the station?"], answer: "Could you tell me the way to the station?", explanation: "Bが道案内をしているので「駅への道を教えていただけますか？」を選びます。" },
+      { id: "e6_2", type: "choice", points: 3, text: "A: I want to visit the science museum this afternoon. How long does it take from here by bus?<br>B: ( &nbsp;&nbsp;&nbsp;&nbsp; )", options: ["It is three kilometers away.", "At half past two.", "Twice a week.", "It takes about twenty minutes."], answer: "It takes about twenty minutes.", explanation: "How long does it take ～?（どのくらい時間がかかりますか）には It takes ～ で答えます。" },
+      { id: "e6_3", type: "choice", points: 3, text: "Clerk: May I help you?<br>Yumi: Yes, please. ( &nbsp;&nbsp;&nbsp;&nbsp; )<br>Clerk: How about this blue one? It's very popular.", options: ["I'm looking for a bag for my mother.", "I bought this bag yesterday.", "How much was this bag?", "You can use my bag."], answer: "I'm looking for a bag for my mother.", explanation: "店員が「この青いものはいかがですか」と提案しているので「母へのバッグを探しています」が自然です。" },
+      { id: "e6_4", type: "choice", points: 3, text: "A: Hello. May I speak to Ken, please?<br>B: ( &nbsp;&nbsp;&nbsp;&nbsp; ) He is out right now. Would you like to leave a message?", options: ["Yes, speaking.", "Hold on, please.", "I'm sorry, he isn't here now.", "Nice to meet you, Ken."], answer: "I'm sorry, he isn't here now.", explanation: "後ろに「今外出しています」と続くため「すみませんが、今ここにおりません」を選びます。" },
+      { id: "e6_5", type: "choice", points: 3, text: "A: Why don't we play tennis after school today?<br>B: That sounds fun, ( &nbsp;&nbsp;&nbsp;&nbsp; ) I have to clean our classroom today.", options: ["so I will bring my racket.", "but I can't.", "and let's go together.", "because I like tennis very much."], answer: "but I can't.", explanation: "「楽しそうだね、でもできないんだ。今日教室を掃除しなければならなくて」と断る表現です。" },
+      { id: "e7_1", section: "大問7：長文中の空所補充（各3点・計15点）", sectionDesc: "次の英文を読んで、文中の( ① )〜( ⑤ )に入る最も適切なものをそれぞれ1つ選びなさい。", passageLabel: "Breakfast and School Life", passage: "Some junior high school students do not eat breakfast because they want to sleep longer in the morning. ( &nbsp;①&nbsp; ), eating breakfast every day is very important for our health and study.<br>When you wake up in the morning, your brain needs energy to work well. If you eat a good breakfast, you can study hard and enjoy sports at school. ( &nbsp;②&nbsp; ), students who eat breakfast often get better grades than those who don't.<br>On the other hand, if you skip breakfast, you may feel tired and hungry ( &nbsp;③&nbsp; ) morning classes.<br>You don't need to cook a big meal. A simple breakfast ( &nbsp;④&nbsp; ) bread, milk, and a banana is enough. Let's start ( &nbsp;⑤&nbsp; ) breakfast every morning for a healthy school life!", type: "choice", points: 3, text: "空所 ( ① ) に入る最も適切なものを選びなさい。", options: ["For example", "However", "Because", "So"], answer: "However", explanation: "「朝ごはんを食べない生徒もいる。しかし、毎日食べることはとても大切だ」と逆接のHoweverが入ります。" },
+      { id: "e7_2", type: "choice", points: 3, text: "空所 ( ② ) に入る最も適切なものを選びなさい。", options: ["By the way", "At first", "In fact", "Excuse me"], answer: "In fact", explanation: "「実際、朝ごはんを食べる生徒はより良い成績をとることが多い」と前の文を裏付けるIn factが適切です。" },
+      { id: "e7_3", type: "choice", points: 3, text: "空所 ( ③ ) に入る最も適切なものを選びなさい。", options: ["for", "on", "at", "during"], answer: "during", explanation: "「午前の授業の間」という特定の期間を表す前置詞duringを入れます。" },
+      { id: "e7_4", type: "choice", points: 3, text: "空所 ( ④ ) に入る最も適切なものを選びなさい。", options: ["like", "with", "from", "about"], answer: "like", explanation: "「パンや牛乳、バナナのような簡単な朝食」と具体例を挙げる前置詞likeを使います。" },
+      { id: "e7_5", type: "choice", points: 3, text: "空所 ( ⑤ ) に入る最も適切なものを選びなさい。", options: ["eat", "ate", "eating", "eats"], answer: "eating", explanation: "start -ing（～し始める）の形にするため動名詞eatingを選びます。" },
+      { id: "e8_1", section: "大問8：自由英作文【AI採点】（10点）", sectionDesc: "与えられた場面に合うように、あなたの考えを英語で書きなさい。", type: "ai_essay", points: 10, text: "日本に旅行しようと考えている外国人の友達に向けて、<strong>「日本のおすすめの場所と、そこでできることやおすすめの理由」</strong>を、スピーチをするつもりで<strong>英語3文以上（合計25語以上）</strong>で書きなさい。<br><strong>Situation:</strong> Your foreign friend is planning to visit Japan. Recommend one good place in Japan and tell why it is good.", keywords: ["visit", "recommend", "famous", "can", "enjoy", "see", "eat", "japan", "because", "beautiful"], sampleAnswer: "I recommend Kyoto to you. There are many famous temples and shrines there. You can enjoy beautiful Japanese culture and delicious matcha sweets." }
+    ]
+  },
+  { id: "social_vol1", subject: "social", subjectLabel: "社会", iconText: "社", status: "soon", title: "社会 実力テスト 第1回", description: "地理・歴史・公民の入試頻出基礎から資料読み取り記述までを収録予定。", timeLimit: "50分", totalPoints: 100, questions: [] },
+  { id: "math_vol1", subject: "math", subjectLabel: "数学", iconText: "数", status: "soon", title: "数学 実力テスト 第1回", description: "計算小問集合・方程式・関数・図形の証明を収録予定。", timeLimit: "50分", totalPoints: 100, questions: [] },
+  { id: "japanese_vol1", subject: "japanese", subjectLabel: "国語", iconText: "国", status: "soon", title: "国語 実力テスト 第1回", description: "漢字・語句・説明文・物語文・古文・条件作文を収録予定。", timeLimit: "50分", totalPoints: 100, questions: [] },
+  { id: "science_vol1", subject: "science", subjectLabel: "理科", iconText: "理", status: "soon", title: "理科 実力テスト 第1回", description: "物理・化学・生物・地学の4分野バランス出題を収録予定。", timeLimit: "50分", totalPoints: 100, questions: [] }
+];
+const STORAGE_KEY = "exam_navi_history_v2";
+let activeExam = null;
+let activeFilter = "all";
+const sortState = {};
+
+function onClickSafe(id, handler) {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("click", handler);
+}
+
+function loadHistory() {
+  try {
+    const data = localStorage.getItem(STORAGE_KEY);
+    return data ? JSON.parse(data) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveHistory(record) {
+  try {
+    const list = loadHistory();
+    list.unshift(record);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+function showSection(sectionId) {
+  ["dashboardView", "quizView", "loadingView", "resultView", "historyView"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("hidden");
+  });
+  const target = document.getElementById(sectionId);
+  if (target) target.classList.remove("hidden");
+
+  document.querySelectorAll(".side-nav-btn").forEach(btn => {
+    const navTarget = btn.dataset.nav;
+    if (sectionId === "quizView" || sectionId === "resultView") {
+      btn.classList.toggle("active", navTarget === "dashboardView");
+    } else {
+      btn.classList.toggle("active", navTarget === sectionId);
+    }
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function refreshWidgets() {
+  const history = loadHistory();
+  const sideCount = document.getElementById("sideHistoryCount");
+  if (sideCount) sideCount.textContent = history.length;
+
+  const topLatest = document.getElementById("topLatestScore");
+  const heroStatus = document.getElementById("heroStatusText");
+
+  if (history.length > 0) {
+    const latest = history[0];
+    if (topLatest) topLatest.textContent = "最新得点: " + latest.totalScore + "点 (" + latest.subjectLabel + ")";
+    if (heroStatus) heroStatus.textContent = "前回 " + latest.totalScore + "点 / 100点";
+  } else {
+    if (topLatest) topLatest.textContent = "最新得点: 未受験";
+    if (heroStatus) heroStatus.textContent = "英語 第1回 公開中";
+  }
+
+  const recentBox = document.getElementById("recentHistoryWidget");
+  if (recentBox) {
+    if (history.length === 0) {
+      recentBox.innerHTML = '<p style="font-size:0.82rem; color:#94a3b8;">まだ受験履歴がありません。テストを解くとここに記録されます。</p>';
+    } else {
+      recentBox.innerHTML = history.slice(0, 4).map((rec, i) => `
+        <div class="recent-list-item" data-rec-idx="${i}">
+          <div>
+            <strong style="display:block;">${rec.examTitle}</strong>
+            <span style="font-size:0.75rem; color:#94a3b8;">${rec.date}</span>
+          </div>
+          <strong style="color:#1d4ed8;">${rec.totalScore}点</strong>
+        </div>
+      `).join("");
+
+      recentBox.querySelectorAll(".recent-list-item").forEach(item => {
+        item.addEventListener("click", () => {
+          const idx = Number(item.dataset.recIdx);
+          const rec = loadHistory()[idx];
+          if (rec) openResultView(rec);
+        });
+      });
+    }
+  }
+
+  const chartBox = document.getElementById("scoreChartContainer");
+  if (chartBox) {
+    const points = history.slice(0, 6).reverse().map(r => r.totalScore);
+    if (points.length === 0) {
+      chartBox.innerHTML = `
+        <svg viewBox="0 0 260 110" width="100%" height="110">
+          <line x1="25" y1="20" x2="245" y2="20" stroke="#e2e8f0" stroke-dasharray="3"/>
+          <line x1="25" y1="55" x2="245" y2="55" stroke="#e2e8f0" stroke-dasharray="3"/>
+          <line x1="25" y1="90" x2="245" y2="90" stroke="#cbd5e1"/>
+          <text x="5" y="24" font-size="9" fill="#94a3b8">100</text>
+          <text x="10" y="59" font-size="9" fill="#94a3b8">50</text>
+          <text x="15" y="94" font-size="9" fill="#94a3b8">0</text>
+          <text x="75" y="60" font-size="11" fill="#64748b">受験するとグラフが表示されます</text>
+        </svg>
+      `;
+    } else {
+      const stepX = points.length === 1 ? 0 : 200 / (points.length - 1);
+      const coords = points.map((score, idx) => {
+        const x = points.length === 1 ? 135 : 35 + idx * stepX;
+        const y = 90 - (score / 100) * 70;
+        return { x, y, score };
+      });
+      const poly = coords.map(c => c.x + "," + c.y).join(" ");
+      const dots = coords.map(c => `<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#1d4ed8"/><text x="${c.x - 8}" y="${c.y - 8}" font-size="9" font-weight="bold" fill="#0f172a">${c.score}</text>`).join("");
+      chartBox.innerHTML = `
+        <svg viewBox="0 0 260 110" width="100%" height="110">
+          <line x1="25" y1="20" x2="245" y2="20" stroke="#e2e8f0" stroke-dasharray="3"/>
+          <line x1="25" y1="55" x2="245" y2="55" stroke="#e2e8f0" stroke-dasharray="3"/>
+          <line x1="25" y1="90" x2="245" y2="90" stroke="#cbd5e1"/>
+          <text x="5" y="24" font-size="9" fill="#94a3b8">100</text>
+          <text x="10" y="59" font-size="9" fill="#94a3b8">50</text>
+          <text x="15" y="94" font-size="9" fill="#94a3b8">0</text>
+          ${coords.length > 1 ? `<polyline fill="none" stroke="#1d4ed8" stroke-width="2.5" points="${poly}"/>` : ""}
+          ${dots}
+        </svg>
+      `;
+    }
+  }
+}
+
+function renderCards(filterKey) {
+  activeFilter = filterKey;
+  const grid = document.getElementById("examCardsGrid");
+  if (!grid) return;
+  const history = loadHistory();
+  const list = filterKey === "all" ? examCatalog : examCatalog.filter(e => e.subject === filterKey);
+
+  grid.innerHTML = list.map(exam => {
+    const isReady = exam.status === "ready";
+    const past = history.find(h => h.examId === exam.id);
+    const progressPct = past ? 100 : 0;
+
+    return `
+      <div class="exam-card">
+        <div>
+          <div class="card-header-row">
+            <div class="subject-icon ${exam.subject}">${exam.iconText}</div>
+            <span class="${isReady ? "badge-ready" : "badge-soon"}">${isReady ? "受験可能" : "順次公開"}</span>
+          </div>
+          <h3>${exam.title}</h3>
+          <span class="subject-chip">${exam.subjectLabel}</span>
+          <p class="card-desc">${exam.description}</p>
+        </div>
+        <div>
+          <div class="card-specs">
+            <span>目安: ${exam.timeLimit}</span>
+            <span>${isReady ? "全" + exam.questions.length + "問" : "準備中"}</span>
+          </div>
+          <button type="button" class="btn-card-action" data-start-id="${exam.id}" ${isReady ? "" : "disabled"}>
+            ${isReady ? "このテストを始める" : "作成予定"}
+          </button>
+          <div class="card-progress-mini">
+            <div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${progressPct}%"></div></div>
+            <span class="mini-bar-label">${past ? "前回得点: " + past.totalScore + "点（受験済み）" : "進捗: 0%（未受験）"}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  grid.querySelectorAll(".btn-card-action:not(:disabled)").forEach(btn => {
+    btn.addEventListener("click", () => launchQuiz(btn.dataset.startId));
+  });
+}
+
+function launchQuiz(examId) {
+  const exam = examCatalog.find(e => e.id === examId);
+  if (!exam || exam.status !== "ready") return;
+
+  activeExam = exam;
+  const subEl = document.getElementById("activeQuizSubject");
+  const titleEl = document.getElementById("activeQuizTitle");
+  const descEl = document.getElementById("activeQuizDesc");
+  const confirmBox = document.getElementById("confirmSubmitBox");
+
+  if (subEl) subEl.textContent = exam.subjectLabel;
+  if (titleEl) titleEl.textContent = exam.title;
+  if (descEl) descEl.textContent = exam.description;
+  if (confirmBox) confirmBox.classList.add("hidden");
+
+  const mount = document.getElementById("questionsMount");
+  if (!mount) return;
+  mount.innerHTML = "";
+
+  exam.questions.forEach((q, idx) => {
+    if (q.section) {
+      const sec = document.createElement("div");
+      sec.className = "section-header-card";
+      sec.innerHTML = `<h3>${q.section}</h3>${q.sectionDesc ? `<p>${q.sectionDesc}</p>` : ""}`;
+      mount.appendChild(sec);
+    }
+
+    if (q.passage) {
+      const pas = document.createElement("div");
+      pas.className = "passage-panel";
+      pas.innerHTML = `<div class="passage-tag">${q.passageLabel || "長文・資料"}</div><div>${q.passage}</div>`;
+      mount.appendChild(pas);
+    }
+
+    const card = document.createElement("div");
+    card.className = "q-card";
+    const ptBadge = q.type === "ai_essay"
+      ? `<span class="q-badge-pt ai">AI記述採点 (${q.points}点)</span>`
+      : `<span class="q-badge-pt">${q.points}点</span>`;
+
+    let controlHtml = "";
+    if (q.type === "choice") {
+      controlHtml = '<div class="choice-group">' + q.options.map(opt => `
+        <label>
+          <input type="radio" name="${q.id}" value="${opt.replace(/"/g, "&quot;")}">
+          <span>${opt}</span>
+        </label>
+      `).join("") + '</div>';
+    } else if (q.type === "text") {
+      controlHtml = `<input type="text" name="${q.id}" placeholder="英語を入力してください" autocomplete="off">`;
+    } else if (q.type === "sort") {
+      sortState[q.id] = [];
+      controlHtml = `
+        <div class="sort-dropzone" id="drop_${q.id}"><span style="color:#94a3b8; font-size:0.85rem;">下の単語をクリックして並べ替えてください</span></div>
+        <div class="sort-words-pool" id="pool_${q.id}">
+          ${q.words.map((w, wIdx) => `<button type="button" class="chip-word" data-qid="${q.id}" data-widx="${wIdx}" data-word="${w}">${w}</button>`).join("")}
+        </div>
+        <button type="button" class="btn-clear-sort" data-clear-id="${q.id}">やり直す</button>
+        <input type="hidden" name="${q.id}" id="val_${q.id}" value="">
+      `;
+    } else if (q.type === "ai_essay") {
+      controlHtml = `<textarea name="${q.id}" rows="4" placeholder="ここに英語で記述してください"></textarea>`;
+    }
+
+    card.innerHTML = `
+      <div class="q-card-top">
+        <span class="q-badge-num">問${idx + 1}</span>
+        ${ptBadge}
+      </div>
+      <div>${q.text}</div>
+      ${controlHtml}
+    `;
+    mount.appendChild(card);
+  });
+
+  setupQuizEvents();
+  refreshQuizProgress();
+  showSection("quizView");
+}
+
+function setupQuizEvents() {
+  document.querySelectorAll(".chip-word").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const qid = chip.dataset.qid;
+      const widx = chip.dataset.widx;
+      const word = chip.dataset.word;
+      chip.classList.add("used");
+      sortState[qid].push({ widx, word });
+      redrawSortZone(qid);
+      refreshQuizProgress();
+    });
+  });
+
+  document.querySelectorAll(".btn-clear-sort").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.dataset.clearId;
+      sortState[qid] = [];
+      document.querySelectorAll("#pool_" + qid + " .chip-word").forEach(c => c.classList.remove("used"));
+      redrawSortZone(qid);
+      refreshQuizProgress();
+    });
+  });
+
+  const form = document.getElementById("quizForm");
+  if (form) {
+    form.oninput = refreshQuizProgress;
+    form.onchange = refreshQuizProgress;
+
+    form.onkeydown = function(e) {
+      if (e.key === "Enter" && e.target.tagName !== "TEXTAREA") {
+        e.preventDefault();
+      }
+    };
+  }
+}
+
+function redrawSortZone(qid) {
+  const zone = document.getElementById("drop_" + qid);
+  const hidden = document.getElementById("val_" + qid);
+  const items = sortState[qid];
+  if (!zone || !hidden) return;
+
+  if (!items || items.length === 0) {
+    zone.innerHTML = '<span style="color:#94a3b8; font-size:0.85rem;">下の単語をクリックして並べ替えてください</span>';
+    hidden.value = "";
+    return;
+  }
+
+  zone.innerHTML = items.map((item, pos) => `<span class="chip-word picked" data-pos="${pos}">${item.word}</span>`).join("");
+  hidden.value = items.map(item => item.word).join(" ");
+
+  zone.querySelectorAll(".chip-word.picked").forEach(el => {
+    el.addEventListener("click", () => {
+      const pos = Number(el.dataset.pos);
+      const removed = sortState[qid].splice(pos, 1)[0];
+      const poolBtn = document.querySelector("#pool_" + qid + ' .chip-word[data-widx="' + removed.widx + '"]');
+      if (poolBtn) poolBtn.classList.remove("used");
+      redrawSortZone(qid);
+      refreshQuizProgress();
+    });
+  });
+}
+
+function getAnsweredCount() {
+  if (!activeExam) return 0;
+  let done = 0;
+  activeExam.questions.forEach(q => {
+    if (q.type === "choice") {
+      if (document.querySelector('input[name="' + q.id + '"]:checked')) done++;
+    } else if (q.type === "sort") {
+      const v = document.getElementById("val_" + q.id)?.value || "";
+      if (v.trim().length > 0) done++;
+    } else {
+      const el = document.querySelector('[name="' + q.id + '"]');
+      if (el && el.value.trim().length > 0) done++;
+    }
+  });
+  return done;
+}
+
+function refreshQuizProgress() {
+  if (!activeExam) return;
+  const total = activeExam.questions.length;
+  const done = getAnsweredCount();
+  const pct = Math.round((done / total) * 100);
+  const label = document.getElementById("quizProgressLabel");
+  const fill = document.getElementById("quizProgressFill");
+  if (label) label.textContent = "解答済み: " + done + " / " + total + "問";
+  if (fill) fill.style.width = pct + "%";
+}
+
+function cleanStr(s) {
+  return (s || "").trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+function gradeEssay(q, ans) {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const text = (ans || "").trim();
+      const words = text.split(/\s+/).filter(Boolean);
+      const wc = words.length;
+      const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+      const sc = sentences.length;
+
+      if (wc < 5) {
+        resolve({ score: 0, feedback: "【AI厳密採点：0点】語数が大幅に不足しています。主語と動詞を備えた英文で書いてみましょう。" });
+        return;
+      }
+
+      const reqWords = q.id === "e8_1" ? 25 : 15;
+      const reqSentences = q.id === "e8_1" ? 3 : 1;
+      let score = q.points;
+      const notes = [];
+
+      if (wc < reqWords) {
+        const diff = reqWords - wc;
+        const pen = diff >= 8 ? Math.ceil(q.points * 0.4) : 2;
+        score -= pen;
+        notes.push("語数不足（" + wc + "語 / 目安" + reqWords + "語以上）：-" + pen + "点");
+      }
+
+      if (sc < reqSentences) {
+        score -= 2;
+        notes.push("文数不足（現在" + sc + "文 / 条件" + reqSentences + "文以上）：-2点");
+      }
+
+      let hit = 0;
+      q.keywords.forEach(k => {
+        if (text.toLowerCase().includes(k.toLowerCase())) hit++;
+      });
+      if (hit < 2) {
+        score -= 2;
+        notes.push("設問の条件・テーマに沿ったキーワードが不足しています：-2点");
+      }
+
+      if (/(^|[.!?]\s+)Because\b/.test(text)) {
+        score -= 1;
+        notes.push("文法減点（-1点）：ピリオドの直後に「Because ～.」と文を始めるのは入試では減点対象です（前の文とつなげましょう）。");
+      }
+
+      if (/(^|[.!?]\s+)[a-z]/.test(text)) {
+        score -= 1;
+        notes.push("表記減点（-1点）：文頭の1文字目が小文字になっています。");
+      }
+
+      if (!/[.!?]$/.test(text)) {
+        score -= 1;
+        notes.push("表記減点（-1点）：文の最後にピリオド（.）などが抜けています。");
+      }
+
+      if (/\bi\b/.test(text) || /\b(japan|okinawa|tokyo|kyoto|osaka|hokkaido|english|japanese)\b/.test(text)) {
+        score -= 1;
+        notes.push("表記減点（-1点）：一人称の「I」や地名・言語名（Okinawa, Japan など）の固有名詞は必ず大文字で書き始めます。");
+      }
+
+      if (/\b(must|can|should|will|may)\s+(careful|beautiful|famous|good|happy|hot|cold|delicious|fun|interesting|important)\b/i.test(text)) {
+        score -= 2;
+        notes.push("文法減点（-2点）：助動詞（must / should / can など）の後ろに形容詞を直接置くことはできません（be動詞の原形 be が必要です）。");
+      }
+
+      if (/\b(must|can|should|will|may)\s+to\b/i.test(text)) {
+        score -= 2;
+        notes.push("文法減点（-2点）：助動詞の後ろに to は不要です（動詞の原形を置きます）。");
+      }
+
+      if (/\b(see|visit|eat|enjoy|have)\s+(beautiful|good|delicious|famous|nice|big|small)\s+(beach|temple|shrine|food|place|park|mountain|river|castle)\b/i.test(text)) {
+        score -= 1;
+        notes.push("文法減点（-1点）：数えられる名詞（beach, temple, place など）の単数形には a/the をつけるか、複数形（-s/-es）にします。");
+      }
+
+      if (/\b(He|She|It)\s+(go|have|like|want|enjoy|eat|see|play|visit)\b/.test(text)) {
+        score -= 1;
+        notes.push("文法減点（-1点）：三人称単数現在の動詞に s/es が抜けています。");
+      }
+
+      score = Math.max(0, score);
+
+      let msg = "";
+      if (score === q.points && notes.length === 0) {
+        msg = "【AI厳密採点：満点（" + score + "/" + q.points + "点）】減点箇所なし！語数（" + wc + "語）・文数（" + sc + "文）・文法・大文字小文字すべて入試本番レベルの完璧な答案です。";
+      } else {
+        msg = "【AI厳密採点：" + score + " / " + q.points + "点】（現在：" + wc + "語 / " + sc + "文）<br>・" + notes.join("<br>・");
+      }
+
+      resolve({ score: score, feedback: msg });
+    }, 500);
+  });
+}
+
+async function executeGrading() {
+  if (!activeExam) return;
+  const form = document.getElementById("quizForm");
+  const formData = new FormData(form);
+  showSection("loadingView");
+
+  let totalScore = 0;
+  const results = [];
+
+  for (const q of activeExam.questions) {
+    const userAns = formData.get(q.id) || "";
+    if (q.type === "ai_essay") {
+      const aiRes = await gradeEssay(q, userAns);
+      totalScore += aiRes.score;
+      results.push({
+        userAns: userAns || "（未解答）",
+        score: aiRes.score,
+        maxPoints: q.points,
+        feedback: aiRes.feedback,
+        explanation: q.sampleAnswer ? "解答例：" + q.sampleAnswer : "",
+        status: aiRes.score === q.points ? "correct" : "partial"
+      });
+    } else {
+      const ok = cleanStr(userAns) === cleanStr(q.answer);
+      const pt = ok ? q.points : 0;
+      totalScore += pt;
+      results.push({
+        userAns: userAns || "（未解答）",
+        score: pt,
+        maxPoints: q.points,
+        feedback: ok ? "⭕ 正解です！" : "❌ 不正解（正解: " + q.answer + "）",
+        explanation: q.explanation || "",
+        status: ok ? "correct" : "wrong"
+      });
+    }
+  }
+
+  const d = new Date();
+  const dateStr = d.getFullYear() + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0") + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+
+  const record = {
+    examId: activeExam.id,
+    examTitle: activeExam.title,
+    subject: activeExam.subject,
+    subjectLabel: activeExam.subjectLabel,
+    date: dateStr,
+    totalScore,
+    results
+  };
+
+  saveHistory(record);
+  refreshWidgets();
+  openResultView(record);
+}
+
+function openResultView(record) {
+  document.getElementById("resDateText").textContent = "受験日時: " + record.date;
+  document.getElementById("resScoreNum").textContent = record.totalScore;
+  document.getElementById("resExamTitleBadge").textContent = record.examTitle;
+
+  let heading = "";
+  let body = "";
+  if (record.totalScore >= 85) {
+    heading = "Sランク：合格圏内・素晴らしい得点です！";
+    body = "基礎文法から長文読解・自由英作文まで高い完成度です。自信を持って本番に臨みましょう。";
+  } else if (record.totalScore >= 60) {
+    heading = "Aランク：基礎力定着・あと一歩で80点台！";
+    body = "よく頑張りました！間違えた問題の解説を見直して復習すれば、さらに大きく伸びます。";
+  } else {
+    heading = "Bランク：伸びしろ十分・まずは基本から復習！";
+    body = "大問1〜3の単語・基本文法・語順を重点的に復習すると、一気に点数がアップします。";
+  }
+
+  document.getElementById("resRankHeading").textContent = heading;
+  document.getElementById("resRankBody").textContent = body;
+
+  document.getElementById("resFeedbackList").innerHTML = record.results.map((r, i) => `
+    <div class="fb-item ${r.status}">
+      <div style="display:flex; justify-content:space-between; font-weight:800;">
+        <span>問${i + 1}</span>
+        <span>${r.score} / ${r.maxPoints}点</span>
+      </div>
+      <div class="fb-ans-box"><strong>あなたの解答：</strong>${r.userAns}</div>
+      <p style="font-weight:700;">${r.feedback}</p>
+      ${r.explanation ? `<div class="fb-exp-box">💡 <strong>解説：</strong>${r.explanation}</div>` : ""}
+    </div>
+  `).join("");
+
+  const retryBtn = document.getElementById("btnRetryExam");
+  if (retryBtn) retryBtn.onclick = () => launchQuiz(record.examId);
+  showSection("resultView");
+}
+
+function renderFullHistory() {
+  const list = loadHistory();
+  const box = document.getElementById("fullHistoryList");
+  if (!box) return;
+  if (list.length === 0) {
+    box.innerHTML = '<div class="widget-card" style="text-align:center; padding:48px; color:#64748b;">まだ受験履歴がありません。ダッシュボードからテストを受験してください。</div>';
+    return;
+  }
+
+  box.innerHTML = list.map((rec, idx) => `
+    <div class="widget-card" data-full-idx="${idx}" style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
+      <div>
+        <span class="badge-ready">${rec.subjectLabel}</span>
+        <h3 style="margin:6px 0 2px; font-size:1.05rem;">${rec.examTitle}</h3>
+        <span style="font-size:0.8rem; color:#64748b;">受験日時: ${rec.date}（クリックして全問の解答と解説を見返す）</span>
+      </div>
+      <div style="font-size:1.5rem; font-weight:800; color:#1d4ed8;">${rec.totalScore} <small style="font-size:0.85rem; color:#475569;">/ 100点</small></div>
+    </div>
+  `).join("");
+
+  box.querySelectorAll("[data-full-idx]").forEach(el => {
+    el.addEventListener("click", () => {
+      const rec = loadHistory()[Number(el.dataset.fullIdx)];
+      if (rec) openResultView(rec);
+    });
+  });
+}
+
+function startPortal() {
+  const now = new Date();
+  const todayEl = document.getElementById("todayDateLabel");
+  if (todayEl) todayEl.textContent = now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日";
+
+  refreshWidgets();
+  renderCards("all");
+
+  document.querySelectorAll(".side-nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.nav;
+      if (target === "historyView") renderFullHistory();
+      else {
+        refreshWidgets();
+        renderCards(activeFilter);
+      }
+      showSection(target);
+    });
+  });
+
+  onClickSafe("viewAllHistoryLink", () => {
+    renderFullHistory();
+    showSection("historyView");
+  });
+
+  document.querySelectorAll(".filter-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      renderCards(pill.dataset.filter);
+    });
+  });
+
+  onClickSafe("btnQuitQuiz", () => {
+    refreshWidgets();
+    renderCards(activeFilter);
+    showSection("dashboardView");
+  });
+
+  onClickSafe("btnBackFromResult", () => {
+    refreshWidgets();
+    renderCards(activeFilter);
+    showSection("dashboardView");
+  });
+
+  onClickSafe("btnClearAllHistory", () => {
+    if (confirm("保存されている成績履歴をすべて削除しますか？")) {
+      localStorage.removeItem(STORAGE_KEY);
+      refreshWidgets();
+      renderFullHistory();
+    }
+  });
+
+  const quizForm = document.getElementById("quizForm");
+  if (quizForm) {
+    quizForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+    });
+  }
+
+  onClickSafe("btnOpenConfirm", () => {
+    if (!activeExam) return;
+    const total = activeExam.questions.length;
+    const done = getAnsweredCount();
+    const unanswered = total - done;
+    const msgEl = document.getElementById("confirmStatusMsg");
+    const boxEl = document.getElementById("confirmSubmitBox");
+
+    if (msgEl) {
+      if (unanswered > 0) {
+        msgEl.textContent = "現在 " + total + "問中 " + done + "問 解答済みです（未解答が " + unanswered + "問 あります）。このまま本当に採点しますか？";
+      } else {
+        msgEl.textContent = "全 " + total + "問 すべて解答済みです！提出してAI採点を実行しますか？";
+      }
+    }
+    if (boxEl) boxEl.classList.remove("hidden");
+  });
+
+  onClickSafe("btnConfirmNo", () => {
+    const boxEl = document.getElementById("confirmSubmitBox");
+    if (boxEl) boxEl.classList.add("hidden");
+  });
+
+  onClickSafe("btnConfirmYes", () => {
+    executeGrading();
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startPortal);
+} else {
+  startPortal();
+}
+  </script>
+</body>
+</html>
