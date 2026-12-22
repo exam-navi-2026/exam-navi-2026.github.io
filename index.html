@@ -280,7 +280,94 @@ const examCatalog = [
       { id: "e8_1", section: "大問8：自由英作文【AI採点】（10点）", sectionDesc: "与えられた場面に合うように、あなたの考えを英語で書きなさい。", type: "ai_essay", points: 10, text: "日本に旅行しようと考えている外国人の友達に向けて、<strong>「日本のおすすめの場所と、そこでできることやおすすめの理由」</strong>を、スピーチをするつもりで<strong>英語3文以上（合計25語以上）</strong>で書きなさい。<br><strong>Situation:</strong> Your foreign friend is planning to visit Japan. Recommend one good place in Japan and tell why it is good.", keywords: ["visit", "recommend", "famous", "can", "enjoy", "see", "eat", "japan", "because", "beautiful"], sampleAnswer: "I recommend Kyoto to you. There are many famous temples and shrines there. You can enjoy beautiful Japanese culture and delicious matcha sweets." }
     ]
   },
-  { id: "social_vol1", subject: "social", subjectLabel: "社会", iconText: "社", status: "soon", title: "社会 実力テスト 第1回", description: "地理・歴史・公民の入試頻出基礎から資料読み取り記述までを収録予定。", timeLimit: "50分", totalPoints: 100, questions: [] },
+{
+    id: "social_vol1",
+    subject: "social",
+    subjectLabel: "社会",
+    iconText: "社",
+    status: "ready",
+    title: "社会 実力テスト 第1回（100点満点）",
+    description: "大問1〜4（100点満点）。メルカトル図法の世界地図・日本地図・時差計算・歴史古代・憲法と政治を収録。",
+    timeLimit: "50分",
+    totalPoints: 100,
+    questions: [
+      /* 大問1：世界の姿と時差（25点） */
+      {
+        id: "s1_1a",
+        section: "大問1：世界の姿と時差（25点）",
+        sectionDesc: "下の世界地図を見て、各問いに答えなさい。",
+        passageLabel: "【資料1】世界地図（ウ：この地図の図法）",
+        passage: `<div style="text-align:center;"><svg viewBox="0 0 600 300" style="width:100%;max-width:560px;height:auto;background:#e0f2fe;border:1px solid #94a3b8;border-radius:6px;"><line x1="0" y1="150" x2="600" y2="150" stroke="#94a3b8" stroke-dasharray="4 4"/><text x="8" y="146" font-size="10" fill="#475569">赤道</text><line x1="250" y1="0" x2="250" y2="300" stroke="#64748b" stroke-width="1"/><text x="253" y="16" font-size="10" fill="#334155">0°</text><line x1="475" y1="0" x2="475" y2="300" stroke="#ef4444" stroke-dasharray="3 3"/><text x="448" y="16" font-size="10" fill="#dc2626">東経135°</text><line x1="550" y1="0" x2="550" y2="300" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 3"/><text x="530" y="40" font-size="12" font-weight="bold" fill="#0369a1">ア</text><path d="M50,40 L160,30 L170,110 L110,140 L70,100 Z" fill="#cbd5e1" stroke="#64748b"/><path d="M120,150 L185,160 L195,245 L150,275 L125,210 Z" fill="#cbd5e1" stroke="#64748b"/><path d="M235,35 L330,30 L345,95 L250,100 Z" fill="#cbd5e1" stroke="#64748b"/><path d="M230,110 L325,115 L335,235 L275,250 L240,180 Z" fill="#cbd5e1" stroke="#64748b"/><path d="M335,35 L505,45 L515,135 L400,150 L340,110 Z" fill="#cbd5e1" stroke="#64748b"/><path d="M440,180 L515,185 L510,235 L445,230 Z" fill="#cbd5e1" stroke="#64748b"/><path d="M175,18 L225,16 L220,55 L180,52 Z" fill="#e2e8f0" stroke="#475569"/><text x="176" y="38" font-size="9" fill="#1e293b">グリーンランド</text><circle cx="250" cy="68" r="5" fill="#dc2626"/><text x="235" y="64" font-size="12" font-weight="bold" fill="#dc2626">A</text><circle cx="282" cy="72" r="5" fill="#dc2626"/><text x="288" y="76" font-size="12" font-weight="bold" fill="#dc2626">B</text><circle cx="535" cy="248" r="5" fill="#dc2626"/><text x="520" y="264" font-size="12" font-weight="bold" fill="#dc2626">C</text><circle cx="165" cy="195" r="5" fill="#dc2626"/><text x="150" y="192" font-size="12" font-weight="bold" fill="#dc2626">D</text><rect x="432" y="170" width="115" height="98" rx="12" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3"/><text x="438" y="166" font-size="12" font-weight="bold" fill="#0f766e">イ</text><text x="14" y="286" font-size="12" font-weight="bold" fill="#1e3a8a">ウ：この地図の図法</text></svg></div>`,
+        type: "text", points: 1, text: "(1)① 地図中の <strong>A</strong> にあてはまる国の名前を答えなさい。", answer: "イギリス", explanation: "Aはヨーロッパ北西部の島国・イギリスです。"
+      },
+      { id: "s1_1b", type: "text", points: 1, text: "(1)① 地図中の <strong>B</strong> にあてはまる国の名前を答えなさい。", answer: "ドイツ", explanation: "Bはヨーロッパ中央部のドイツです。" },
+      { id: "s1_1c", type: "text", points: 1, text: "(1)① 地図中の <strong>C</strong> にあてはまる国の名前を答えなさい。", answer: "ニュージーランド", explanation: "Cはオーストラリアの南東にあるニュージーランドです。" },
+      { id: "s1_1d", type: "text", points: 1, text: "(1)① 地図中の <strong>D</strong> にあてはまる国の名前を答えなさい。", answer: "ブラジル", explanation: "Dは南アメリカ最大の国・ブラジルです。" },
+      { id: "s1_1e", type: "text", points: 2, text: "(1)② 地図中の <strong>ア</strong>：経度180度付近を通り、西から東へ越えるときに日付を1日戻す線を何といいますか。", answer: "日付変更線", explanation: "太平洋を縦に通る日付変更線です。" },
+      { id: "s1_1f", type: "text", points: 2, text: "(1)② 地図中の <strong>イ</strong>：オーストラリアやニュージーランド、太平洋の島々を含む州の名前を答えなさい。", answer: "オセアニア州", explanation: "オセアニア州です。" },
+      { id: "s1_1g", type: "text", points: 2, text: "(1)② 地図中の <strong>ウ</strong>：上の世界地図のように、経線と緯線が直角に交わる図法を何といいますか。", answer: "メルカトル図法", explanation: "赤道から離れるほど面積が大きく表される図法です。" },
+      { id: "s1_2a", type: "text", points: 2, text: "(2)① 日本の標準時子午線の経度を、「東経」または「西経」をつけて答えなさい。", answer: "東経135°", explanation: "兵庫県明石市などを通る東経135°です。" },
+      { id: "s1_2b", type: "text", points: 2, text: "(2)② ヨーロッパなどで、夏の日照時間を活かすために時計の針を1時間進める制度を何といいますか（カタカナ）。", answer: "サマータイム", explanation: "サマータイムです。" },
+      { id: "s1_2c", type: "ai_essay", points: 5, text: "(2)③【思考・判断・表現】東京（東経135°）を7月10日午前10時に出発した飛行機が、12時間かけてロンドン（経度0°）に到着しました。<strong>サマータイムを実施していること</strong>をふまえ、到着時の現地の日時と考え方を答えなさい。", keywords: ["7月10日", "14時", "午後2時", "8時間", "サマータイム"], sampleAnswer: "7月10日 午後2時（14時）。時差は通常9時間遅れだが、サマータイムで1時間進んでいるため8時間遅れになる。到着時の東京は10日22時なので、8時間引いて10日14時。" },
+      { id: "s1_3a", type: "text", points: 2, text: "(3)①【思考・判断・表現】地図中の <strong>D</strong> とグリーンランドは、実際の面積はどちらが大きいか答えなさい。", answer: "D", explanation: "メルカトル図法では高緯度ほど大きく描かれますが、実際はD（ブラジル）の方が大きいです。" },
+      { id: "s1_3b", type: "ai_essay", points: 4, text: "(3)②【思考・判断・表現】地図中の <strong>ウ</strong> は現在でも航海図や一部のオンライン地図などで広く利用されています。その理由を、<strong>「角度」</strong>または<strong>「方位」</strong>という言葉を使って簡潔に説明しなさい。", keywords: ["角度", "方位", "直線", "一定", "進路"], sampleAnswer: "2地点間を結んだ直線が一定の角度（方位）になり、進路がわかりやすいから。" },
+
+      /* 大問2：日本の領土・地形・気候・産業（25点） */
+      {
+        id: "s2_1a",
+        section: "大問2：日本の領土・地形・気候・産業（25点）",
+        sectionDesc: "下の日本地図を見て、各問いに答えなさい。",
+        passageLabel: "【資料2】日本地図（メルカトル図法）",
+        passage: `<div style="text-align:center;"><svg viewBox="0 0 420 260" style="width:100%;max-width:400px;height:auto;background:#e0f2fe;border:1px solid #94a3b8;border-radius:6px;"><path d="M295,30 L345,45 L330,78 L285,70 Z" fill="#bbf7d0" stroke="#15803d"/><path d="M280,82 L305,120 L255,155 L175,160 L155,142 L245,130 L265,85 Z" fill="#bbf7d0" stroke="#15803d"/><path d="M162,165 L200,164 L195,182 L160,180 Z" fill="#bbf7d0" stroke="#15803d"/><path d="M125,162 L152,165 L146,205 L122,198 Z" fill="#bbf7d0" stroke="#15803d"/><circle cx="235" cy="242" r="4" fill="#dc2626"/><text x="243" y="246" font-size="12" font-weight="bold" fill="#dc2626">ア</text><circle cx="152" cy="112" r="4" fill="#dc2626"/><text x="135" y="110" font-size="12" font-weight="bold" fill="#dc2626">イ</text><path d="M250,136 Q262,118 268,108" fill="none" stroke="#0284c7" stroke-width="2.5"/><text x="244" y="106" font-size="12" font-weight="bold" fill="#0369a1">ウ</text><path d="M226,130 L236,144 L246,130" fill="none" stroke="#78350f" stroke-width="2.5"/><text x="208" y="148" font-size="12" font-weight="bold" fill="#78350f">エ</text></svg></div>`,
+        type: "text", points: 2, text: "(1) 地図中の <strong>ア</strong>：日本の最南端にあり、排他的経済水域（EEZ）を守るうえで重要な島を答えなさい。", answer: "沖ノ鳥島", explanation: "沖ノ鳥島です。"
+      },
+      { id: "s2_1b", type: "text", points: 2, text: "(1) 地図中の <strong>イ</strong>：日本海にある島根県に属する日本固有の領土を答えなさい。", answer: "竹島", explanation: "島根県隠岐郡隠岐の島町に属する竹島です。" },
+      { id: "s2_1c", type: "text", points: 2, text: "(1) 地図中の <strong>ウ</strong>：日本で最も長い川を答えなさい。", answer: "信濃川", explanation: "信濃川です。" },
+      { id: "s2_1d", type: "text", points: 2, text: "(1) 地図中の <strong>エ</strong>：飛騨・木曽・赤石の3つの山脈の総称を答えなさい。", answer: "日本アルプス", explanation: "日本アルプスです。" },
+      { id: "s2_2a", type: "text", points: 2, text: "(2)① 冬に降水量（降雪量）が非常に多い日本の気候区分を答えなさい。", answer: "日本海側の気候", explanation: "冬の季節風が日本海で水蒸気をふくみ、山脈にぶつかって雪を降らせます。" },
+      { id: "s2_2b", type: "text", points: 2, text: "(2)① 四国と本州に囲まれた、年間を通して降水量が少なく温暖な気候区分を答えなさい。", answer: "瀬戸内の気候", explanation: "中国山地と四国山地にさえぎられるため降水量が少なくなります。" },
+      { id: "s2_2c", type: "text", points: 3, text: "(2)② 縮尺2万5000分の1の地形図上で6cmのとき、実際の距離は何kmですか。", answer: "1.5km", explanation: "6cm × 25,000 = 150,000cm = 1,500m = 1.5kmです。" },
+      { id: "s2_3a", type: "text", points: 2, text: "(3)① 温暖な気候やビニールハウスを利用して、作物の出荷時期を早める栽培方法を何といいますか。", answer: "促成栽培", explanation: "高知平野や宮崎平野などでさかんです。" },
+      { id: "s2_3b", type: "text", points: 2, text: "(3)① 北海道の十勝平野などで、毎年場所をかえて栽培する農業の方法を何といいますか。", answer: "輪作", explanation: "連作障害を防ぎ、土地の栄養を保つ工夫です。" },
+      { id: "s2_3c", type: "text", points: 2, text: "(3)② 自動車など機械工業の割合が非常に高く、出荷額日本一の工業地帯を答えなさい。", answer: "中京工業地帯", explanation: "愛知県を中心に広がる中京工業地帯です。" },
+      { id: "s2_3d", type: "ai_essay", points: 4, text: "(3)③【思考・判断・表現】北陸地方では輪島塗や九谷焼などの伝統的工芸品（手工業）が発展しました。その理由を、この地域の<strong>冬の気候</strong>と<strong>農業</strong>にふれて簡潔に説明しなさい。", keywords: ["雪", "冬", "農作業", "副業", "家の中", "室内"], sampleAnswer: "冬は雪が多く農作業ができないため、その間の副業として家の中でできる手工業がさかんになったから。" },
+
+      /* 大問3：古代日本のあゆみ（25点） */
+      {
+        id: "s3_1a",
+        section: "大問3：古代日本のあゆみ（25点）",
+        sectionDesc: "次の文章の空欄ア〜クにあてはまる語句や数字を答えなさい。",
+        passageLabel: "古代日本のあゆみ（穴埋め文）",
+        passage: "約700万年前、アフリカにあらわれた最古の人類は（ <b>ア</b> ）とよばれ、二足歩行を始めた。日本列島では、約1万数千年前から土器や磨製石器を使う（ <b>イ</b> ）がはじまった。この時代の人々が食べた貝のからや魚の骨、土器のかけらなどを捨てた場所が（ <b>ウ</b> ）であり、当時の生活を知る手がかりになっている。<br>その後、大陸から稲作が伝わると、うす手でかたい（ <b>エ</b> ）が使われるようになり、人々の生活は大きく変化した。やがて、各地の豪族をまとめた大きな王権である（ <b>カ</b> ）が誕生し、4世紀〜6世紀ごろにはかぎ穴のような形をした（ <b>ク</b> ）が各地につくられた。<br>飛鳥時代になると、推古天皇の摂政となった（ <b>オ</b> ）が、冠位十二階や十七条の憲法を定めて天皇中心の国づくりを進めた。その後、（ <b>キ</b> ）年には中大兄皇子や中臣鎌足らが蘇我氏をたおし、大化の改新が始まった。",
+        type: "text", points: 1, text: "(1) 空欄 <strong>ア</strong> にあてはまる語句を答えなさい。", answer: "猿人", explanation: "最古の人類は猿人です。"
+      },
+      { id: "s3_1b", type: "text", points: 1, text: "(1) 空欄 <strong>イ</strong> にあてはまる語句を答えなさい。", answer: "縄文時代", explanation: "縄文時代です。" },
+      { id: "s3_1c", type: "text", points: 1, text: "(1) 空欄 <strong>ウ</strong> にあてはまる語句を答えなさい。", answer: "貝塚", explanation: "貝塚です。" },
+      { id: "s3_1d", type: "text", points: 1, text: "(1) 空欄 <strong>エ</strong> にあてはまる語句を答えなさい。", answer: "弥生土器", explanation: "弥生土器です。" },
+      { id: "s3_1e", type: "text", points: 1, text: "(1) 空欄 <strong>オ</strong> にあてはまる人物名を答えなさい。", answer: "聖徳太子", explanation: "聖徳太子（厩戸皇子）です。" },
+      { id: "s3_1f", type: "text", points: 1, text: "(1) 空欄 <strong>カ</strong> にあてはまる語句を答えなさい。", answer: "大和朝廷", explanation: "大和朝廷（ヤマト王権）です。" },
+      { id: "s3_1g", type: "text", points: 1, text: "(1) 空欄 <strong>キ</strong> にあてはまる年号を半角数字で答えなさい。", answer: "645", explanation: "645年に大化の改新が始まりました。" },
+      { id: "s3_1h", type: "text", points: 1, text: "(1) 空欄 <strong>ク</strong> にあてはまる語句を答えなさい。", answer: "前方後円墳", explanation: "前方後円墳です。" },
+      { id: "s3_2a", type: "text", points: 2, text: "(2)① 次のA〜Dを<strong>古い順</strong>に並べ、矢印でつないで答えなさい（例：A→B→C→D）。<br>A：白村江の戦い B：都が平城京にうつされた C：中大兄皇子（天智天皇）の即位 D：東大寺の大仏開眼", answer: "A→C→B→D", explanation: "A(663年)→C(668年)→B(710年)→D(752年)の順です。" },
+      { id: "s3_2b", type: "text", points: 2, text: "(2)② 刑罰（律）と政治のきまり（令）を定めた法律のしくみを何といいますか。", answer: "律令", explanation: "律令です。" },
+      { id: "s3_2c", type: "text", points: 1, text: "(2)② 701年に完成した、唐の律令を手本とした法律を何といいますか。", answer: "大宝律令", explanation: "大宝律令です。" },
+      { id: "s3_3a", type: "ai_essay", points: 4, text: "(3)①【思考・判断・表現】稲作が伝わったことで、人々のくらしや社会はどう変わりましたか。<strong>「定住」</strong>または<strong>「貧富の差」</strong>を使って説明しなさい。", keywords: ["定住", "貧富の差", "蓄え", "争い"], sampleAnswer: "米を蓄えられるようになり、人々が同じ場所に定住するようになって、やがて貧富の差や争いが生まれた。" },
+      { id: "s3_3b", type: "ai_essay", points: 4, text: "(3)②【思考・判断・表現】前方後円墳のような巨大な古墳が各地につくられたことから、当時の社会についてどのようなことがわかりますか。", keywords: ["力", "豪族", "大王", "動員", "大和朝廷"], sampleAnswer: "多くの人々を動員できるほど、強い力をもった豪族や大王（大和朝廷）が存在したことがわかる。" },
+      { id: "s3_3c", type: "ai_essay", points: 4, text: "(3)③【思考・判断・表現】聖徳太子が遣隋使を派遣した目的を、<strong>「文化」</strong>や<strong>「制度」</strong>にふれて簡潔に説明しなさい。", keywords: ["文化", "制度", "取り入れ", "天皇中心", "国"], sampleAnswer: "進んだ中国の文化や政治の制度を取り入れて、天皇中心の強い国をつくるため。" },
+
+      /* 大問4：日本国憲法と政治のしくみ（25点） */
+      { id: "s4_1a", section: "大問4：日本国憲法と政治のしくみ（25点）", sectionDesc: "各問いに答えなさい。", type: "text", points: 2, text: "(1)① 日本国憲法の3つの基本原理は、「国民主権」「基本的人権の尊重」とあと1つ何ですか。", answer: "平和主義", explanation: "平和主義です。" },
+      { id: "s4_1b", type: "text", points: 2, text: "(1)② 日本国憲法で象徴とされ、国会の指名にもとづいて内閣総理大臣を任命するのは誰ですか。", answer: "天皇", explanation: "天皇です。" },
+      { id: "s4_1c", type: "text", points: 2, text: "(1)③ だれがどの候補者・政党に投票したかを秘密にし、自由な意思で投票できるようにする原則を何といいますか。", answer: "匿名投票", explanation: "匿名投票（秘密選挙・秘密投票）です。" },
+      { id: "s4_1d", type: "text", points: 2, text: "(1)④ 国の権力を立法・行政・司法の3つに分け、権力の乱用を防ぐしくみを何といいますか。", answer: "三権分立", explanation: "三権分立です。" },
+      { id: "s4_1e", type: "text", points: 2, text: "(1)⑤ 参議院議員の任期は何年ですか。", answer: "6年", explanation: "6年（3年ごとに半数改選、解散なし）です。" },
+      { id: "s4_1f", type: "text", points: 2, text: "(1)⑥ 衆議院で内閣不信任決議案が可決された場合、内閣は10日以内に衆議院解散か何をしますか。", answer: "総辞職", explanation: "総辞職です。" },
+      { id: "s4_1g", type: "text", points: 2, text: "(1)⑦ 違憲審査権をもち、法律や命令が憲法に違反していないか最終的に決定する日本で唯一の機関はどこですか。", answer: "最高裁判所", explanation: "「憲法の番人」と呼ばれる最高裁判所です。" },
+      { id: "s4_2", type: "text", points: 3, text: "(2) ドント式（定数5議席、A党1200票・B党800票・C党600票）の各党の獲得議席数を「A:2 B:2 C:1」の形式で答えなさい。", answer: "A:2 B:2 C:1", explanation: "大きい順に①A1200 ②B800 ③A600 ④C600 ⑤B400 → A:2, B:2, C:1 です。" },
+      { id: "s4_3a", type: "ai_essay", points: 4, text: "(3)①【思考・判断・表現】なぜ国の権力を1か所に集中させずに3つに分けているのですか。<strong>「国民の権利」</strong>または<strong>「権力の乱用」</strong>という言葉を使って簡潔に説明しなさい。", keywords: ["権力の乱用", "乱用", "国民の権利", "自由"], sampleAnswer: "1か所に権力が集中して乱用されるのを防ぎ、国民の権利や自由を守るため。" },
+      { id: "s4_3b", type: "ai_essay", points: 4, text: "(3)②【思考・判断・表現】参議院の任期が6年で解散がないことには、国会運営においてどのようなメリットがありますか。", keywords: ["長期", "落ち着", "じっくり", "審議", "安定"], sampleAnswer: "目先の人気取りにとらわれず、長期的で落ち着いた視点からじっくりと審議できる点。" }
+    ]
+  },
   { id: "math_vol1", subject: "math", subjectLabel: "数学", iconText: "数", status: "soon", title: "数学 実力テスト 第1回", description: "計算小問集合・方程式・関数・図形の証明を収録予定。", timeLimit: "50分", totalPoints: 100, questions: [] },
   { id: "japanese_vol1", subject: "japanese", subjectLabel: "国語", iconText: "国", status: "soon", title: "国語 実力テスト 第1回", description: "漢字・語句・説明文・物語文・古文・条件作文を収録予定。", timeLimit: "50分", totalPoints: 100, questions: [] },
   { id: "science_vol1", subject: "science", subjectLabel: "理科", iconText: "理", status: "soon", title: "理科 実力テスト 第1回", description: "物理・化学・生物・地学の4分野バランス出題を収録予定。", timeLimit: "50分", totalPoints: 100, questions: [] }
