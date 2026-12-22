@@ -296,45 +296,8 @@ const examCatalog = [
         id: "s1_1a",
         section: "大問1：世界の姿と時差（25点）",
         sectionDesc: "下の世界地図を見て、各問いに答えなさい。",
-        passageLabel: "【資料1】世界地図（ウ：この地図の図法）",
-        passage: `<div style="text-align:center;">
-          <svg viewBox="0 0 600 320" style="width:100%;max-width:580px;height:auto;background:#e0f2fe;border:1px solid #94a3b8;border-radius:6px;">
-            <line x1="0" y1="70" x2="600" y2="70" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="3 3"/>
-            <line x1="0" y1="120" x2="600" y2="120" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="3 3"/>
-            <line x1="0" y1="175" x2="600" y2="175" stroke="#475569" stroke-width="1" stroke-dasharray="4 4"/>
-            <text x="6" y="171" font-size="10" fill="#334155">赤道</text>
-            <line x1="0" y1="230" x2="600" y2="230" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="3 3"/>
-            <line x1="150" y1="0" x2="150" y2="320" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="3 3"/>
-            <line x1="270" y1="0" x2="270" y2="320" stroke="#64748b" stroke-width="1"/>
-            <text x="273" y="14" font-size="10" fill="#1e293b">0°（本初子午線）</text>
-            <line x1="390" y1="0" x2="390" y2="320" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="3 3"/>
-            <line x1="495" y1="0" x2="495" y2="320" stroke="#ef4444" stroke-width="1" stroke-dasharray="3 3"/>
-            <text x="466" y="14" font-size="10" fill="#dc2626">東経135°</text>
-            <path d="M565,0 L565,95 L555,110 L565,125 L565,320" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 3"/>
-            <text x="546" y="34" font-size="12" font-weight="bold" fill="#0369a1">ア</text>
-            <path d="M35,55 L75,42 L135,45 L155,70 L145,100 L125,118 L115,140 L105,152 L115,165 L105,168 L88,145 L72,125 L52,102 L40,78 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
-            <path d="M170,18 L225,14 L238,34 L222,62 L192,70 L175,52 Z" fill="#e2e8f0" stroke="#475569" stroke-width="0.8"/>
-            <text x="172" y="42" font-size="8.5" fill="#1e293b">グリーンランド</text>
-            <path d="M115,165 L145,165 L178,188 L190,212 L172,245 L148,282 L136,278 L128,242 L118,208 L112,182 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
-            <path d="M258,48 L295,38 L325,45 L330,75 L312,92 L292,98 L272,95 L258,82 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
-            <path d="M258,108 L292,105 L322,120 L338,150 L330,178 L315,212 L298,242 L282,238 L272,202 L262,170 L248,148 L248,125 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
-            <path d="M325,42 L410,32 L485,42 L515,65 L498,95 L478,118 L452,140 L432,145 L418,165 L395,155 L378,132 L352,135 L332,115 L322,85 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
-            <path d="M485,90 L495,98 L490,115 L482,120 L478,110 Z" fill="#94a3b8" stroke="#334155" stroke-width="0.6"/>
-            <path d="M452,202 L495,198 L518,218 L515,245 L492,258 L458,248 L446,225 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
-            <path d="M535,248 L544,256 L538,266 L530,260 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.7"/>
-            <rect x="438" y="188" width="122" height="88" rx="14" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 3"/>
-            <text x="444" y="183" font-size="12" font-weight="bold" fill="#0f766e">イ</text>
-            <circle cx="268" cy="70" r="4.5" fill="#dc2626"/>
-            <text x="252" y="66" font-size="12" font-weight="bold" fill="#dc2626">A</text>
-            <circle cx="290" cy="74" r="4.5" fill="#dc2626"/>
-            <text x="296" y="76" font-size="12" font-weight="bold" fill="#dc2626">B</text>
-            <circle cx="538" cy="256" r="4.5" fill="#dc2626"/>
-            <text x="521" y="271" font-size="12" font-weight="bold" fill="#dc2626">C</text>
-            <circle cx="158" cy="204" r="4.5" fill="#dc2626"/>
-            <text x="142" y="200" font-size="12" font-weight="bold" fill="#dc2626">D</text>
-            <text x="12" y="308" font-size="12" font-weight="bold" fill="#1e3a8a">ウ：この地図の図法</text>
-          </svg>
-        </div>`,
+        passageLabel: "【資料1】世界地図",
+        passage: `<div style="text-align:center;"><img src="world_map.jpg" alt="世界地図" style="width:100%;max-width:600px;height:auto;border:1px solid #94a3b8;border-radius:8px;"></div>`,
         type: "text", points: 1, text: "(1)① 地図中の <strong>A</strong> にあてはまる国の名前を答えなさい。", answer: "イギリス", explanation: "Aはヨーロッパ北西部の島国・イギリスです。"
       },
       { id: "s1_1b", type: "text", points: 1, text: "(1)① 地図中の <strong>B</strong> にあてはまる国の名前を答えなさい。", answer: "ドイツ", explanation: "Bはヨーロッパ中央部のドイツです。" },
@@ -345,9 +308,9 @@ const examCatalog = [
       { id: "s1_1g", type: "text", points: 2, text: "(1)② 地図中の <strong>ウ</strong>：上の世界地図のように、経線と緯線が直角に交わる図法を何といいますか。", answer: "メルカトル図法", explanation: "赤道から離れるほど面積が大きく表される図法です。" },
       { id: "s1_2a", type: "text", points: 2, text: "(2)① 日本の標準時子午線の経度を、「東経」または「西経」をつけて答えなさい。", answer: "東経135°", explanation: "兵庫県明石市などを通る東経135°です。" },
       { id: "s1_2b", type: "text", points: 2, text: "(2)② ヨーロッパなどで、夏の日照時間を活かすために時計の針を1時間進める制度を何といいますか（カタカナ）。", answer: "サマータイム", explanation: "サマータイムです。" },
-      { id: "s1_2c", type: "ai_essay", points: 5, text: "(2)③【思考・判断・表現】東京（東経135°）を7月10日午前10時に出発した飛行機が、12時間かけてロンドン（経度0°）に到着しました。<strong>サマータイムを実施していること</strong>をふまえ、到着時の現地の日時と考え方を答えなさい。", keywords: ["7月10日", "14時", "午後2時", "8時間", "サマータイム"], sampleAnswer: "7月10日 午後2時（14時）。時差は通常9時間遅れだが、サマータイムで1時間進んでいるため8時間遅れになる。到着時の東京は10日22時なので、8時間引いて10日14時。" },
-      { id: "s1_3a", type: "text", points: 2, text: "(3)①【思考・判断・表現】地図中の <strong>D</strong> とグリーンランドは、実際の面積はどちらが大きいか答えなさい。", answer: "D", explanation: "メルカトル図法では高緯度ほど大きく描かれますが、実際はD（ブラジル）の方が大きいです。" },
-      { id: "s1_3b", type: "ai_essay", points: 4, text: "(3)②【思考・判断・表現】地図中の <strong>ウ</strong> は現在でも航海図や一部のオンライン地図などで広く利用されています。その理由を、<strong>「角度」</strong>または<strong>「方位」</strong>という言葉を使って簡潔に説明しなさい。", keywords: ["角度", "方位", "直線", "一定", "進路"], sampleAnswer: "2地点間を結んだ直線が一定の角度（方位）になり、進路がわかりやすいから。" },
+      { id: "s1_2c", type: "ai_essay", points: 5, text: "(2)③【思考・判断・表現】東京（(2)①の経度）を7月10日午前10時に出発した飛行機が、12時間かけてロンドン（経度0°）に到着しました。<strong>(2)②の制度を実施していること</strong>をふまえ、到着時の現地の日時と考え方を答えなさい。", keywords: ["7月10日", "14時", "午後2時", "8時間", "サマータイム"], sampleAnswer: "7月10日 午後2時（14時）。時差は通常9時間遅れだが、サマータイムで1時間進んでいるため8時間遅れになる。到着時の東京は10日22時なので、8時間引いて10日14時。" },
+      { id: "s1_3a", type: "text", points: 2, text: "(3)①【思考・判断・表現】<strong>(1)①のD</strong>とグリーンランドは、実際の面積はどちらが大きいか答えなさい（D または グリーンランド）。", answer: "D", explanation: "メルカトル図法では高緯度ほど大きく描かれますが、実際はD（ブラジル）の方が大きいです。" },
+      { id: "s1_3b", type: "ai_essay", points: 4, text: "(3)②【思考・判断・表現】<strong>(1)②のウの図法</strong>は現在でも航海図や一部のオンライン地図などで広く利用されています。その理由を、<strong>「角度」</strong>または<strong>「方位」</strong>という言葉を使って簡潔に説明しなさい。", keywords: ["角度", "方位", "直線", "一定", "進路"], sampleAnswer: "2地点間を結んだ直線が一定の角度（方位）になり、進路がわかりやすいから。" },
 
       /* 大問2：日本の領土・地形・気候・産業（25点） */
       {
@@ -355,24 +318,7 @@ const examCatalog = [
         section: "大問2：日本の領土・地形・気候・産業（25点）",
         sectionDesc: "下の日本地図を見て、各問いに答えなさい。",
         passageLabel: "【資料2】日本地図",
-        passage: `<div style="text-align:center;">
-          <svg viewBox="0 0 440 280" style="width:100%;max-width:420px;height:auto;background:#e0f2fe;border:1px solid #94a3b8;border-radius:6px;">
-            <path d="M292,24 L318,22 L336,36 L348,44 L336,56 L320,58 L306,68 L294,64 L290,50 L282,42 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1"/>
-            <path d="M352,38 L360,34 L362,40 L354,43 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="0.6"/>
-            <path d="M288,78 L298,84 L302,102 L292,126 L278,144 L256,154 L232,158 L212,162 L196,158 L178,160 L158,158 L142,166 L132,162 L138,148 L158,142 L182,138 L206,136 L224,132 L242,124 L258,112 L268,94 L276,82 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1"/>
-            <path d="M162,168 L184,166 L196,172 L190,182 L172,184 L158,178 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1"/>
-            <path d="M126,166 L142,168 L146,184 L140,204 L128,212 L118,202 L118,184 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1"/>
-            <path d="M84,238 L92,232 L96,238 L88,244 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="0.8"/>
-            <circle cx="242" cy="256" r="4" fill="#dc2626"/>
-            <text x="250" y="260" font-size="12" font-weight="bold" fill="#dc2626">ア</text>
-            <circle cx="144" cy="112" r="4" fill="#dc2626"/>
-            <text x="128" y="110" font-size="12" font-weight="bold" fill="#dc2626">イ</text>
-            <path d="M242,136 Q254,122 260,110" fill="none" stroke="#0284c7" stroke-width="2.5"/>
-            <text x="236" y="106" font-size="12" font-weight="bold" fill="#0369a1">ウ</text>
-            <path d="M222,128 L230,140 L238,128 M230,140 L236,152" fill="none" stroke="#78350f" stroke-width="2.5"/>
-            <text x="200" y="148" font-size="12" font-weight="bold" fill="#78350f">エ</text>
-          </svg>
-        </div>`,
+        passage: `<div style="text-align:center;"><img src="japan_map.jpg" alt="日本地図" style="width:100%;max-width:560px;height:auto;border:1px solid #94a3b8;border-radius:8px;"></div>`,
         type: "text", points: 2, text: "(1) 地図中の <strong>ア</strong>：日本の最南端にあり、排他的経済水域（EEZ）を守るうえで重要な島を答えなさい。", answer: "沖ノ鳥島", explanation: "沖ノ鳥島です。"
       },
       { id: "s2_1b", type: "text", points: 2, text: "(1) 地図中の <strong>イ</strong>：日本海にある島根県に属する日本固有の領土を答えなさい。", answer: "竹島", explanation: "島根県隠岐郡隠岐の島町に属する竹島です。" },
@@ -406,8 +352,8 @@ const examCatalog = [
       { id: "s3_2b", type: "text", points: 2, text: "(2)② 刑罰（律）と政治のきまり（令）を定めた法律のしくみを何といいますか。", answer: "律令", explanation: "律令です。" },
       { id: "s3_2c", type: "text", points: 1, text: "(2)② 701年に完成した、唐の律令を手本とした法律を何といいますか。", answer: "大宝律令", explanation: "大宝律令です。" },
       { id: "s3_3a", type: "ai_essay", points: 4, text: "(3)①【思考・判断・表現】稲作が伝わったことで、人々のくらしや社会はどう変わりましたか。<strong>「定住」</strong>または<strong>「貧富の差」</strong>を使って説明しなさい。", keywords: ["定住", "貧富の差", "蓄え", "争い"], sampleAnswer: "米を蓄えられるようになり、人々が同じ場所に定住するようになって、やがて貧富の差や争いが生まれた。" },
-      { id: "s3_3b", type: "ai_essay", points: 4, text: "(3)②【思考・判断・表現】前方後円墳のような巨大な古墳が各地につくられたことから、当時の社会についてどのようなことがわかりますか。", keywords: ["力", "豪族", "大王", "動員", "大和朝廷"], sampleAnswer: "多くの人々を動員できるほど、強い力をもった豪族や大王（大和朝廷）が存在したことがわかる。" },
-      { id: "s3_3c", type: "ai_essay", points: 4, text: "(3)③【思考・判断・表現】聖徳太子が遣隋使を派遣した目的を、<strong>「文化」</strong>や<strong>「制度」</strong>にふれて簡潔に説明しなさい。", keywords: ["文化", "制度", "取り入れ", "天皇中心", "国"], sampleAnswer: "進んだ中国の文化や政治の制度を取り入れて、天皇中心の強い国をつくるため。" },
+      { id: "s3_3b", type: "ai_essay", points: 4, text: "(3)②【思考・判断・表現】<strong>(1)のク</strong>のような巨大な古墳が各地につくられたことから、当時の社会についてどのようなことがわかりますか。", keywords: ["力", "豪族", "大王", "動員", "大和朝廷"], sampleAnswer: "多くの人々を動員できるほど、強い力をもった豪族や大王（大和朝廷）が存在したことがわかる。" },
+      { id: "s3_3c", type: "ai_essay", points: 4, text: "(3)③【思考・判断・表現】<strong>(1)のオ</strong>が遣隋使を派遣した目的を、<strong>「文化」</strong>や<strong>「制度」</strong>にふれて簡潔に説明しなさい。", keywords: ["文化", "制度", "取り入れ", "天皇中心", "国"], sampleAnswer: "進んだ中国の文化や政治の制度を取り入れて、天皇中心の強い国をつくるため。" },
 
       /* 大問4：日本国憲法と政治のしくみ（25点） */
       { id: "s4_1a", section: "大問4：日本国憲法と政治のしくみ（25点）", sectionDesc: "各問いに答えなさい。", type: "text", points: 2, text: "(1)① 日本国憲法の3つの基本原理は、「国民主権」「基本的人権の尊重」とあと1つ何ですか。", answer: "平和主義", explanation: "平和主義です。" },
@@ -418,8 +364,8 @@ const examCatalog = [
       { id: "s4_1f", type: "text", points: 2, text: "(1)⑥ 衆議院で内閣不信任決議案が可決された場合、内閣は10日以内に衆議院解散か何をしますか。", answer: "総辞職", explanation: "総辞職です。" },
       { id: "s4_1g", type: "text", points: 2, text: "(1)⑦ 違憲審査権をもち、法律や命令が憲法に違反していないか最終的に決定する日本で唯一の機関はどこですか。", answer: "最高裁判所", explanation: "「憲法の番人」と呼ばれる最高裁判所です。" },
       { id: "s4_2", type: "text", points: 3, text: "(2) ドント式（定数5議席、A党1200票・B党800票・C党600票）の各党の獲得議席数を「A:2 B:2 C:1」の形式で答えなさい。", answer: "A:2 B:2 C:1", explanation: "大きい順に①A1200 ②B800 ③A600 ④C600 ⑤B400 → A:2, B:2, C:1 です。" },
-      { id: "s4_3a", type: "ai_essay", points: 4, text: "(3)①【思考・判断・表現】なぜ国の権力を1か所に集中させずに3つに分けているのですか。<strong>「国民の権利」</strong>または<strong>「権力の乱用」</strong>という言葉を使って簡潔に説明しなさい。", keywords: ["権力の乱用", "乱用", "国民の権利", "自由"], sampleAnswer: "1か所に権力が集中して乱用されるのを防ぎ、国民の権利や自由を守るため。" },
-      { id: "s4_3b", type: "ai_essay", points: 4, text: "(3)②【思考・判断・表現】参議院の任期が6年で解散がないことには、国会運営においてどのようなメリットがありますか。", keywords: ["長期", "落ち着", "じっくり", "審議", "安定"], sampleAnswer: "目先の人気取りにとらわれず、長期的で落ち着いた視点からじっくりと審議できる点。" }
+      { id: "s4_3a", type: "ai_essay", points: 4, text: "(3)①【思考・判断・表現】<strong>(1)④のしくみ</strong>において、なぜ国の権力を1か所に集中させずに3つに分けているのですか。<strong>「国民の権利」</strong>または<strong>「権力の乱用」</strong>という言葉を使って簡潔に説明しなさい。", keywords: ["権力の乱用", "乱用", "国民の権利", "自由"], sampleAnswer: "1か所に権力が集中して乱用されるのを防ぎ、国民の権利や自由を守るため。" },
+      { id: "s4_3b", type: "ai_essay", points: 4, text: "(3)②【思考・判断・表現】参議院議員の任期が<strong>(1)⑤の年数</strong>であり、解散がないことには、国会運営においてどのようなメリットがありますか。", keywords: ["長期", "落ち着", "じっくり", "審議", "安定"], sampleAnswer: "目先の人気取りにとらわれず、長期的で落ち着いた視点からじっくりと審議できる点。" }
     ]
   },
   { id: "math_vol1", subject: "math", subjectLabel: "数学", iconText: "数", status: "soon", title: "数学 実力テスト 第1回", description: "計算小問集合・方程式・関数・図形の証明を収録予定。", timeLimit: "50分", totalPoints: 100, questions: [] },
