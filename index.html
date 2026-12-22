@@ -287,7 +287,7 @@ const examCatalog = [
     iconText: "社",
     status: "ready",
     title: "社会 実力テスト 第1回（100点満点）",
-    description: "大問1〜4（100点満点）。メルカトル図法の世界地図・日本地図・時差計算・歴史古代・憲法と政治を収録。",
+    description: "大問1〜4（100点満点）。世界地図・日本地図・時差計算・歴史古代・憲法と政治を収録。",
     timeLimit: "50分",
     totalPoints: 100,
     questions: [
@@ -297,7 +297,44 @@ const examCatalog = [
         section: "大問1：世界の姿と時差（25点）",
         sectionDesc: "下の世界地図を見て、各問いに答えなさい。",
         passageLabel: "【資料1】世界地図（ウ：この地図の図法）",
-        passage: `<div style="text-align:center;"><svg viewBox="0 0 600 300" style="width:100%;max-width:560px;height:auto;background:#e0f2fe;border:1px solid #94a3b8;border-radius:6px;"><line x1="0" y1="150" x2="600" y2="150" stroke="#94a3b8" stroke-dasharray="4 4"/><text x="8" y="146" font-size="10" fill="#475569">赤道</text><line x1="250" y1="0" x2="250" y2="300" stroke="#64748b" stroke-width="1"/><text x="253" y="16" font-size="10" fill="#334155">0°</text><line x1="475" y1="0" x2="475" y2="300" stroke="#ef4444" stroke-dasharray="3 3"/><text x="448" y="16" font-size="10" fill="#dc2626">東経135°</text><line x1="550" y1="0" x2="550" y2="300" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 3"/><text x="530" y="40" font-size="12" font-weight="bold" fill="#0369a1">ア</text><path d="M50,40 L160,30 L170,110 L110,140 L70,100 Z" fill="#cbd5e1" stroke="#64748b"/><path d="M120,150 L185,160 L195,245 L150,275 L125,210 Z" fill="#cbd5e1" stroke="#64748b"/><path d="M235,35 L330,30 L345,95 L250,100 Z" fill="#cbd5e1" stroke="#64748b"/><path d="M230,110 L325,115 L335,235 L275,250 L240,180 Z" fill="#cbd5e1" stroke="#64748b"/><path d="M335,35 L505,45 L515,135 L400,150 L340,110 Z" fill="#cbd5e1" stroke="#64748b"/><path d="M440,180 L515,185 L510,235 L445,230 Z" fill="#cbd5e1" stroke="#64748b"/><path d="M175,18 L225,16 L220,55 L180,52 Z" fill="#e2e8f0" stroke="#475569"/><text x="176" y="38" font-size="9" fill="#1e293b">グリーンランド</text><circle cx="250" cy="68" r="5" fill="#dc2626"/><text x="235" y="64" font-size="12" font-weight="bold" fill="#dc2626">A</text><circle cx="282" cy="72" r="5" fill="#dc2626"/><text x="288" y="76" font-size="12" font-weight="bold" fill="#dc2626">B</text><circle cx="535" cy="248" r="5" fill="#dc2626"/><text x="520" y="264" font-size="12" font-weight="bold" fill="#dc2626">C</text><circle cx="165" cy="195" r="5" fill="#dc2626"/><text x="150" y="192" font-size="12" font-weight="bold" fill="#dc2626">D</text><rect x="432" y="170" width="115" height="98" rx="12" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3"/><text x="438" y="166" font-size="12" font-weight="bold" fill="#0f766e">イ</text><text x="14" y="286" font-size="12" font-weight="bold" fill="#1e3a8a">ウ：この地図の図法</text></svg></div>`,
+        passage: `<div style="text-align:center;">
+          <svg viewBox="0 0 600 320" style="width:100%;max-width:580px;height:auto;background:#e0f2fe;border:1px solid #94a3b8;border-radius:6px;">
+            <line x1="0" y1="70" x2="600" y2="70" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="3 3"/>
+            <line x1="0" y1="120" x2="600" y2="120" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="3 3"/>
+            <line x1="0" y1="175" x2="600" y2="175" stroke="#475569" stroke-width="1" stroke-dasharray="4 4"/>
+            <text x="6" y="171" font-size="10" fill="#334155">赤道</text>
+            <line x1="0" y1="230" x2="600" y2="230" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="3 3"/>
+            <line x1="150" y1="0" x2="150" y2="320" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="3 3"/>
+            <line x1="270" y1="0" x2="270" y2="320" stroke="#64748b" stroke-width="1"/>
+            <text x="273" y="14" font-size="10" fill="#1e293b">0°（本初子午線）</text>
+            <line x1="390" y1="0" x2="390" y2="320" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="3 3"/>
+            <line x1="495" y1="0" x2="495" y2="320" stroke="#ef4444" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="466" y="14" font-size="10" fill="#dc2626">東経135°</text>
+            <path d="M565,0 L565,95 L555,110 L565,125 L565,320" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 3"/>
+            <text x="546" y="34" font-size="12" font-weight="bold" fill="#0369a1">ア</text>
+            <path d="M35,55 L75,42 L135,45 L155,70 L145,100 L125,118 L115,140 L105,152 L115,165 L105,168 L88,145 L72,125 L52,102 L40,78 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
+            <path d="M170,18 L225,14 L238,34 L222,62 L192,70 L175,52 Z" fill="#e2e8f0" stroke="#475569" stroke-width="0.8"/>
+            <text x="172" y="42" font-size="8.5" fill="#1e293b">グリーンランド</text>
+            <path d="M115,165 L145,165 L178,188 L190,212 L172,245 L148,282 L136,278 L128,242 L118,208 L112,182 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
+            <path d="M258,48 L295,38 L325,45 L330,75 L312,92 L292,98 L272,95 L258,82 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
+            <path d="M258,108 L292,105 L322,120 L338,150 L330,178 L315,212 L298,242 L282,238 L272,202 L262,170 L248,148 L248,125 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
+            <path d="M325,42 L410,32 L485,42 L515,65 L498,95 L478,118 L452,140 L432,145 L418,165 L395,155 L378,132 L352,135 L332,115 L322,85 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
+            <path d="M485,90 L495,98 L490,115 L482,120 L478,110 Z" fill="#94a3b8" stroke="#334155" stroke-width="0.6"/>
+            <path d="M452,202 L495,198 L518,218 L515,245 L492,258 L458,248 L446,225 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
+            <path d="M535,248 L544,256 L538,266 L530,260 Z" fill="#cbd5e1" stroke="#475569" stroke-width="0.7"/>
+            <rect x="438" y="188" width="122" height="88" rx="14" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <text x="444" y="183" font-size="12" font-weight="bold" fill="#0f766e">イ</text>
+            <circle cx="268" cy="70" r="4.5" fill="#dc2626"/>
+            <text x="252" y="66" font-size="12" font-weight="bold" fill="#dc2626">A</text>
+            <circle cx="290" cy="74" r="4.5" fill="#dc2626"/>
+            <text x="296" y="76" font-size="12" font-weight="bold" fill="#dc2626">B</text>
+            <circle cx="538" cy="256" r="4.5" fill="#dc2626"/>
+            <text x="521" y="271" font-size="12" font-weight="bold" fill="#dc2626">C</text>
+            <circle cx="158" cy="204" r="4.5" fill="#dc2626"/>
+            <text x="142" y="200" font-size="12" font-weight="bold" fill="#dc2626">D</text>
+            <text x="12" y="308" font-size="12" font-weight="bold" fill="#1e3a8a">ウ：この地図の図法</text>
+          </svg>
+        </div>`,
         type: "text", points: 1, text: "(1)① 地図中の <strong>A</strong> にあてはまる国の名前を答えなさい。", answer: "イギリス", explanation: "Aはヨーロッパ北西部の島国・イギリスです。"
       },
       { id: "s1_1b", type: "text", points: 1, text: "(1)① 地図中の <strong>B</strong> にあてはまる国の名前を答えなさい。", answer: "ドイツ", explanation: "Bはヨーロッパ中央部のドイツです。" },
@@ -317,8 +354,25 @@ const examCatalog = [
         id: "s2_1a",
         section: "大問2：日本の領土・地形・気候・産業（25点）",
         sectionDesc: "下の日本地図を見て、各問いに答えなさい。",
-        passageLabel: "【資料2】日本地図（メルカトル図法）",
-        passage: `<div style="text-align:center;"><svg viewBox="0 0 420 260" style="width:100%;max-width:400px;height:auto;background:#e0f2fe;border:1px solid #94a3b8;border-radius:6px;"><path d="M295,30 L345,45 L330,78 L285,70 Z" fill="#bbf7d0" stroke="#15803d"/><path d="M280,82 L305,120 L255,155 L175,160 L155,142 L245,130 L265,85 Z" fill="#bbf7d0" stroke="#15803d"/><path d="M162,165 L200,164 L195,182 L160,180 Z" fill="#bbf7d0" stroke="#15803d"/><path d="M125,162 L152,165 L146,205 L122,198 Z" fill="#bbf7d0" stroke="#15803d"/><circle cx="235" cy="242" r="4" fill="#dc2626"/><text x="243" y="246" font-size="12" font-weight="bold" fill="#dc2626">ア</text><circle cx="152" cy="112" r="4" fill="#dc2626"/><text x="135" y="110" font-size="12" font-weight="bold" fill="#dc2626">イ</text><path d="M250,136 Q262,118 268,108" fill="none" stroke="#0284c7" stroke-width="2.5"/><text x="244" y="106" font-size="12" font-weight="bold" fill="#0369a1">ウ</text><path d="M226,130 L236,144 L246,130" fill="none" stroke="#78350f" stroke-width="2.5"/><text x="208" y="148" font-size="12" font-weight="bold" fill="#78350f">エ</text></svg></div>`,
+        passageLabel: "【資料2】日本地図",
+        passage: `<div style="text-align:center;">
+          <svg viewBox="0 0 440 280" style="width:100%;max-width:420px;height:auto;background:#e0f2fe;border:1px solid #94a3b8;border-radius:6px;">
+            <path d="M292,24 L318,22 L336,36 L348,44 L336,56 L320,58 L306,68 L294,64 L290,50 L282,42 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1"/>
+            <path d="M352,38 L360,34 L362,40 L354,43 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="0.6"/>
+            <path d="M288,78 L298,84 L302,102 L292,126 L278,144 L256,154 L232,158 L212,162 L196,158 L178,160 L158,158 L142,166 L132,162 L138,148 L158,142 L182,138 L206,136 L224,132 L242,124 L258,112 L268,94 L276,82 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1"/>
+            <path d="M162,168 L184,166 L196,172 L190,182 L172,184 L158,178 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1"/>
+            <path d="M126,166 L142,168 L146,184 L140,204 L128,212 L118,202 L118,184 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1"/>
+            <path d="M84,238 L92,232 L96,238 L88,244 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="0.8"/>
+            <circle cx="242" cy="256" r="4" fill="#dc2626"/>
+            <text x="250" y="260" font-size="12" font-weight="bold" fill="#dc2626">ア</text>
+            <circle cx="144" cy="112" r="4" fill="#dc2626"/>
+            <text x="128" y="110" font-size="12" font-weight="bold" fill="#dc2626">イ</text>
+            <path d="M242,136 Q254,122 260,110" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+            <text x="236" y="106" font-size="12" font-weight="bold" fill="#0369a1">ウ</text>
+            <path d="M222,128 L230,140 L238,128 M230,140 L236,152" fill="none" stroke="#78350f" stroke-width="2.5"/>
+            <text x="200" y="148" font-size="12" font-weight="bold" fill="#78350f">エ</text>
+          </svg>
+        </div>`,
         type: "text", points: 2, text: "(1) 地図中の <strong>ア</strong>：日本の最南端にあり、排他的経済水域（EEZ）を守るうえで重要な島を答えなさい。", answer: "沖ノ鳥島", explanation: "沖ノ鳥島です。"
       },
       { id: "s2_1b", type: "text", points: 2, text: "(1) 地図中の <strong>イ</strong>：日本海にある島根県に属する日本固有の領土を答えなさい。", answer: "竹島", explanation: "島根県隠岐郡隠岐の島町に属する竹島です。" },
